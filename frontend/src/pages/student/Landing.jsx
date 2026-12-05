@@ -17,6 +17,7 @@ import Logo from "../../components/common/Logo"
 import GradientASCII from "../../components/common/GradientASCII"
 import HoloCard from "../../components/common/HoloCard"
 import TextLoop from "../../components/common/TextLoop"
+import Grainient from "../../components/common/Grainient"
 import { DairyCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
 
 const formatTelegramMessage = (text) => {
@@ -437,8 +438,21 @@ export default function Landing() {
             </section>
 
             {/* ── 3-STEP ONBOARDING FLOW ── */}
-            <section id="onboarding-section" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
-                <div className="space-y-2 mb-6">
+            <section id="onboarding-section" className="relative w-full py-16 overflow-hidden">
+                <div className="absolute inset-0 z-0 pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
+                    <Grainient
+                        colors={isDark
+                            ? ['#0A110E', '#121E18', '#064E3B', '#15803D', '#34D399']
+                            : ['#F6F7F2', '#DCFCE7', '#86EFAC', '#22C55E', '#15803D']}
+                        angle={55}
+                        flow={0.8}
+                        silk={0.35}
+                        grainAmount={0.07}
+                        lightMode={!isDark}
+                    />
+                </div>
+                <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
+                    <div className="space-y-2 mb-6">
                     <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
                         {lang === "EN" ? "Simple 3-step start" : "आसान 3-चरण शुरुआत"}
                     </span>
@@ -610,6 +624,7 @@ export default function Landing() {
                             </div>
                         </div>
                     </HoloCard>
+                </div>
                 </div>
             </section>
 
