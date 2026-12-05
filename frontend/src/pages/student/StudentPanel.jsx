@@ -541,56 +541,54 @@ export default function StudentPanel() {
 
             {/* ── MAIN PORTAL CANVAS ── */}
             <div className="flex-1 min-w-0 flex flex-col relative z-10">
-                {/* Floating Pill Top Header */}
-                <div className="sticky top-3 z-30 px-4 sm:px-6 pt-3">
-                    <header className="floating-dock h-[68px] px-4 sm:px-6 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                            <Logo className="w-9 h-9 rounded-full lg:hidden cursor-pointer" onClick={() => setActiveTab("dashboard")} />
-                            <h2 className="text-lg sm:text-xl font-extrabold font-display tracking-tight">
-                                {lang === "EN"
-                                    ? navigationItems.find(i => i.id === activeTab)?.label
-                                    : navigationItems.find(i => i.id === activeTab)?.labelHi}
-                            </h2>
-                        </div>
+                {/* Top Header */}
+                <header className="sticky top-0 z-30 w-full bg-[var(--bg-surface)]/95 backdrop-blur-md shadow-[var(--shadow-card)] h-[70px] px-4 sm:px-6 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                        <Logo className="w-9 h-9 rounded-full lg:hidden cursor-pointer" onClick={() => setActiveTab("dashboard")} />
+                        <h2 className="text-lg sm:text-xl font-extrabold font-display tracking-tight">
+                            {lang === "EN"
+                                ? navigationItems.find(i => i.id === activeTab)?.label
+                                : navigationItems.find(i => i.id === activeTab)?.labelHi}
+                        </h2>
+                    </div>
 
-                        <div className="flex items-center gap-2">
-                            {isLoggedIn && (
-                                <button
-                                    onClick={() => setActiveTab("notifications")}
-                                    className="w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center relative border-0 cursor-pointer"
-                                    aria-label="Notifications"
-                                >
-                                    <Bell size={20} />
-                                    {unreadCount > 0 && (
-                                        <span className="absolute top-1.5 right-1.5 w-5 h-5 bg-[var(--danger)] text-white rounded-full text-[10px] font-bold font-metric flex items-center justify-center">
-                                            {unreadCount}
-                                        </span>
-                                    )}
-                                </button>
-                            )}
-
+                    <div className="flex items-center gap-2">
+                        {isLoggedIn && (
                             <button
-                                onClick={() => fetchAllData(true)}
-                                disabled={refreshing}
-                                className="w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer"
-                                aria-label="Refresh"
+                                onClick={() => setActiveTab("notifications")}
+                                className="w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center relative border-0 cursor-pointer"
+                                aria-label="Notifications"
                             >
-                                <RefreshCw size={18} className={refreshing ? "animate-spin text-[var(--accent-primary)]" : ""} />
+                                <Bell size={20} />
+                                {unreadCount > 0 && (
+                                    <span className="absolute top-1.5 right-1.5 w-5 h-5 bg-[var(--danger)] text-white rounded-full text-[10px] font-bold font-metric flex items-center justify-center">
+                                        {unreadCount}
+                                    </span>
+                                )}
                             </button>
+                        )}
 
-                            <ThemeToggle />
+                        <button
+                            onClick={() => fetchAllData(true)}
+                            disabled={refreshing}
+                            className="w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer"
+                            aria-label="Refresh"
+                        >
+                            <RefreshCw size={18} className={refreshing ? "animate-spin text-[var(--accent-primary)]" : ""} />
+                        </button>
 
-                            <button
-                                onClick={toggleLanguage}
-                                className="organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] px-4 text-xs font-bold"
-                            >
-                                <Globe size={18} className="text-[var(--accent-primary)]" />
-                                <span className="hidden sm:inline">{lang === "EN" ? "हिन्दी" : "English"}</span>
-                                <span className="sm:hidden">{lang === "EN" ? "HI" : "EN"}</span>
-                            </button>
-                        </div>
-                    </header>
-                </div>
+                        <ThemeToggle />
+
+                        <button
+                            onClick={toggleLanguage}
+                            className="organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] px-4 text-xs font-bold"
+                        >
+                            <Globe size={18} className="text-[var(--accent-primary)]" />
+                            <span className="hidden sm:inline">{lang === "EN" ? "हिन्दी" : "English"}</span>
+                            <span className="sm:hidden">{lang === "EN" ? "HI" : "EN"}</span>
+                        </button>
+                    </div>
+                </header>
 
                 {/* ── MOBILE FLOATING PILL NAVIGATION DOCK ── */}
                 <nav className="lg:hidden fixed bottom-4 left-4 right-4 z-50 floating-dock px-2 py-2 flex items-center justify-around">

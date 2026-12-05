@@ -256,9 +256,9 @@ export default function Landing() {
 
     return (
         <div ref={pageRef} className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-clip relative pb-12">
-            {/* ── FLOATING PILL TOP NAVIGATION DOCK ── */}
-            <div className="sticky top-4 z-40 px-4 sm:px-6 lg:px-10 max-w-6xl mx-auto">
-                <header className="floating-dock px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+            {/* ── TOP NAVBAR ── */}
+            <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/95 backdrop-blur-md shadow-[var(--shadow-card)]">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
                         <Logo className="w-10 h-10 rounded-full" />
                         <div className="leading-tight">
@@ -326,7 +326,7 @@ export default function Landing() {
                             {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
                         </button>
                     </div>
-                </header>
+                </div>
 
                 <AnimatePresence>
                     {showMobileMenu && (
@@ -334,7 +334,7 @@ export default function Landing() {
                             initial={{ opacity: 0, y: -8 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
-                            className="md:hidden mt-3 floating-dock p-4 space-y-2"
+                            className="md:hidden px-4 pb-4 space-y-2 bg-[var(--bg-surface)]"
                         >
                             {[
                                 { id: "services-section", label: lang === "EN" ? "Services" : "सेवाएं" },
@@ -368,7 +368,7 @@ export default function Landing() {
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </div>
+            </header>
 
             {/* ── HERO SECTION ── */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-14 text-center">
