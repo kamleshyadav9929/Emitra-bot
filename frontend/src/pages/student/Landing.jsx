@@ -422,82 +422,166 @@ export default function Landing() {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <HoloCard preset="bursts" radius={24} tiltMax={10} hoverScale={1.02} onClick={handleJoinWhatsApp} className="h-full">
-                        <div className="p-6 h-full flex flex-col justify-between gap-5">
-                            <div className="space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center">
-                                        <MessageSquare size={22} />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* Card 1: WhatsApp Broadcast */}
+                    <HoloCard
+                        preset="bursts"
+                        frame={4}
+                        edgeSparkle={0.95}
+                        intensity={0.95}
+                        glare={0.6}
+                        scale={1.15}
+                        radius={24}
+                        tiltMax={14}
+                        hoverScale={1.03}
+                        onClick={handleJoinWhatsApp}
+                        className="h-full"
+                    >
+                        <div className="p-3 h-full bg-[#DCE6DF] dark:bg-[#192921]">
+                            <div className="h-full rounded-[18px] bg-[#DCFCE7] dark:bg-[#112A1D] p-4 flex flex-col justify-between gap-3.5">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-primary)]">
+                                            STEP 01
+                                        </span>
+                                        <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
+                                            {lang === "EN" ? "WhatsApp" : "व्हाट्सएप"}
+                                        </h3>
                                     </div>
                                     <OrganicBadge tone={step1Done ? "soft" : "recessed"}>
-                                        {step1Done ? <><Check size={14} /> Done</> : "Step 01"}
+                                        {step1Done ? <><Check size={12} /> Done</> : "Alerts"}
                                     </OrganicBadge>
                                 </div>
-                                <h3 className="text-lg font-extrabold font-display">
-                                    {lang === "EN" ? "Join WhatsApp Broadcast" : "व्हाट्सएप ब्रॉडकास्ट से जुड़ें"}
-                                </h3>
-                                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#15803D] to-[#22C55E] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                    <MessageSquare size={36} strokeWidth={2.2} />
+                                    <span className="font-hand text-xl font-bold">
+                                        {lang === "EN" ? "Instant Broadcasts" : "तुरंत ब्रॉडकास्ट"}
+                                    </span>
+                                </div>
+
+                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                    Admit Cards · Exam Dates · Results
+                                </div>
+
+                                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                                     {lang === "EN"
                                         ? "Get instant admit card & result reminders directly on WhatsApp."
                                         : "सीधे व्हाट्सएप पर एडमिट कार्ड और रिजल्ट रिमाइंडर पाएं।"}
                                 </p>
-                            </div>
-                            <div className="organic-btn-secondary w-full justify-between px-4">
-                                <span>{lang === "EN" ? "Open WhatsApp" : "व्हाट्सएप खोलें"}</span>
-                                <ExternalLink size={18} />
+
+                                <div className="organic-btn-primary w-full justify-between px-4 min-h-[44px] text-xs">
+                                    <span>{lang === "EN" ? "Open WhatsApp" : "व्हाट्सएप खोलें"}</span>
+                                    <ExternalLink size={16} />
+                                </div>
                             </div>
                         </div>
                     </HoloCard>
 
-                    <HoloCard preset="cosmos" radius={24} tiltMax={10} hoverScale={1.02} onClick={handleJoinTelegram} className="h-full">
-                        <div className="p-6 h-full flex flex-col justify-between gap-5">
-                            <div className="space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center">
-                                        <Send size={22} />
+                    {/* Card 2: Telegram Bot */}
+                    <HoloCard
+                        preset="bursts"
+                        frame={4}
+                        edgeSparkle={0.95}
+                        intensity={0.95}
+                        glare={0.6}
+                        scale={1.15}
+                        radius={24}
+                        tiltMax={14}
+                        hoverScale={1.03}
+                        onClick={handleJoinTelegram}
+                        className="h-full"
+                    >
+                        <div className="p-3 h-full bg-[#DCE4EC] dark:bg-[#19242E]">
+                            <div className="h-full rounded-[18px] bg-[#E0F2FE] dark:bg-[#102333] p-4 flex flex-col justify-between gap-3.5">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--info)]">
+                                            STEP 02
+                                        </span>
+                                        <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
+                                            {lang === "EN" ? "Telegram Bot" : "टेलीग्राम बॉट"}
+                                        </h3>
                                     </div>
                                     <OrganicBadge tone={step2Done ? "soft" : activeStep === 2 ? "warm" : "recessed"}>
-                                        {step2Done ? <><Check size={14} /> Done</> : "Step 02"}
+                                        {step2Done ? <><Check size={12} /> Done</> : "24×7"}
                                     </OrganicBadge>
                                 </div>
-                                <h3 className="text-lg font-extrabold font-display">
-                                    {lang === "EN" ? "Start Telegram Bot" : "टेलीग्राम बॉट शुरू करें"}
-                                </h3>
-                                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#0284C7] to-[#38BDF8] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                    <Send size={36} strokeWidth={2.2} />
+                                    <span className="font-hand text-xl font-bold">
+                                        {lang === "EN" ? "One-Tap Login" : "वन-टैप लॉगिन"}
+                                    </span>
+                                </div>
+
+                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                    PDF Downloads · Form Tracking
+                                </div>
+
+                                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                                     {lang === "EN"
                                         ? "One-tap login, PDF downloads, and automated exam form tracking."
                                         : "वन-टैप लॉगिन, पीडीएफ डाउनलोड और परीक्षा फॉर्म ट्रैकिंग।"}
                                 </p>
-                            </div>
-                            <div className="organic-btn-secondary w-full justify-between px-4">
-                                <span>{lang === "EN" ? "Open Bot" : "बॉट खोलें"}</span>
-                                <ExternalLink size={18} />
+
+                                <div className="organic-btn-secondary w-full justify-between px-4 min-h-[44px] text-xs bg-white/85 dark:bg-white/10 text-[var(--info)]">
+                                    <span>{lang === "EN" ? "Open Bot" : "बॉट खोलें"}</span>
+                                    <ExternalLink size={16} />
+                                </div>
                             </div>
                         </div>
                     </HoloCard>
 
-                    <HoloCard preset="gold" radius={24} tiltMax={10} hoverScale={1.02} onClick={triggerSignIn} className="h-full">
-                        <div className="p-6 h-full flex flex-col justify-between gap-5">
-                            <div className="space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] flex items-center justify-center">
-                                        <ClipboardCheck size={22} />
+                    {/* Card 3: Student Panel */}
+                    <HoloCard
+                        preset="bursts"
+                        frame={4}
+                        edgeSparkle={0.95}
+                        intensity={0.95}
+                        glare={0.6}
+                        scale={1.15}
+                        radius={24}
+                        tiltMax={14}
+                        hoverScale={1.03}
+                        onClick={triggerSignIn}
+                        className="h-full"
+                    >
+                        <div className="p-3 h-full bg-[#EAE3D5] dark:bg-[#2B2418]">
+                            <div className="h-full rounded-[18px] bg-[#FEF3C7] dark:bg-[#2A2010] p-4 flex flex-col justify-between gap-3.5">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-warm)]">
+                                            STEP 03
+                                        </span>
+                                        <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
+                                            {lang === "EN" ? "Student Panel" : "स्टूडेंट पैनल"}
+                                        </h3>
                                     </div>
-                                    <OrganicBadge tone="recessed">Step 03</OrganicBadge>
+                                    <OrganicBadge tone="warm">Portal</OrganicBadge>
                                 </div>
-                                <h3 className="text-lg font-extrabold font-display">
-                                    {lang === "EN" ? "Open Student Panel" : "स्टूडेंट पैनल खोलें"}
-                                </h3>
-                                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#D97706] to-[#F59E0B] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                    <ClipboardCheck size={36} strokeWidth={2.2} />
+                                    <span className="font-hand text-xl font-bold">
+                                        {lang === "EN" ? "Track Everything" : "सब कुछ ट्रैक करें"}
+                                    </span>
+                                </div>
+
+                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                    Status · Receipts · Services
+                                </div>
+
+                                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                                     {lang === "EN"
                                         ? "Track every form, request e-Mitra services, and view your receipts."
                                         : "हर फॉर्म को ट्रैक करें, ई-मित्र सेवाएं मांगें और रसीदें देखें।"}
                                 </p>
-                            </div>
-                            <div className="organic-btn-primary w-full justify-between px-4">
-                                <span>{isLoggedIn ? (lang === "EN" ? "Go to Dashboard" : "डैशबोर्ड") : (lang === "EN" ? "Sign In Now" : "साइन इन करें")}</span>
-                                <ArrowRight size={18} />
+
+                                <div className="organic-btn-primary w-full justify-between px-4 min-h-[44px] text-xs">
+                                    <span>{isLoggedIn ? (lang === "EN" ? "Go to Dashboard" : "डैशबोर्ड") : (lang === "EN" ? "Sign In Now" : "साइन इन करें")}</span>
+                                    <ArrowRight size={16} />
+                                </div>
                             </div>
                         </div>
                     </HoloCard>

@@ -669,8 +669,8 @@ export default function HoloCard({
       <div ref={rotorRef} className="holo-card__rotor">
         <div className="holo-card__face holo-card__face--front bg-[var(--bg-surface)]">
           {image ? <img src={image} alt="" draggable={false} /> : null}
-          <canvas ref={canvasRef} />
           {children ? <div className="holo-card__content">{children}</div> : null}
+          <canvas ref={canvasRef} />
         </div>
         {flippable ? (
           <div className="holo-card__face holo-card__face--back">
