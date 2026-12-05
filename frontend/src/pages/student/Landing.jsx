@@ -39,6 +39,8 @@ export default function Landing() {
     const [showLoginModal, setShowLoginModal] = useState(false)
     const [showMobileMenu, setShowMobileMenu] = useState(false)
     const [showScrollTop, setShowScrollTop] = useState(false)
+    const [isCondensed, setIsCondensed] = useState(false)
+    const [activeSection, setActiveSection] = useState("hero-section")
     const { lang, toggleLanguage } = useLanguage()
     const { user, isLoggedIn, logout } = useAuth()
     const { isDark } = useTheme()
@@ -126,8 +128,24 @@ export default function Landing() {
     }, [])
 
     useEffect(() => {
-        const handleScroll = () => setShowScrollTop(window.scrollY > 400)
-        window.addEventListener("scroll", handleScroll)
+        const sectionIds = ["hero-section", "onboarding-section", "services-section", "updates-section", "faq-section"]
+        const handleScroll = () => {
+            const y = window.scrollY
+            setShowScrollTop(y > 400)
+            setIsCondensed(y > 48)
+
+            let current = "hero-section"
+            for (const id of sectionIds) {
+                const el = document.getElementById(id)
+                if (el) {
+                    const rect = el.getBoundingClientRect()
+                    if (rect.top <= 140) current = id
+                }
+            }
+            setActiveSection(current)
+        }
+        handleScroll()
+        window.addEventListener("scroll", handleScroll, { passive: true })
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
@@ -239,82 +257,118 @@ export default function Landing() {
         }
     ]
 
+    const navLinks = [
+        { id: "hero-section", label: lang === "EN" ? "Overview" : "मुख्य पृष्ठ" },
+        { id: "onboarding-section", label: lang === "EN" ? "How it works" : "प्रक्रिया" },
+        { id: "services-section", label: lang === "EN" ? "Services" : "सेवाएं" },
+        { id: "updates-section", label: lang === "EN" ? "Updates" : "अपडेट्स" },
+        { id: "faq-section", label: "FAQ" },
+    ]
+
     return (
         <div ref={pageRef} className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-clip relative pb-12">
-            {/* ── TOP NAVBAR ── */}
-            <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/95 backdrop-blur-md shadow-[var(--shadow-card)]">
-                <div className="w-full px-4 sm:px-6 lg:px-8 h-[72px] grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-                    {/* Leftmost: Logo & Name */}
-                    <div className="flex items-center gap-3 cursor-pointer justify-self-start" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-                        <Logo className="w-10 h-10 rounded-full shrink-0" />
-                        <div className="leading-tight">
-                            <span className="text-base sm:text-lg font-extrabold tracking-tight font-display block whitespace-nowrap">
-                                Krishna Emitra
-                            </span>
-                            <span className="font-hand text-sm text-[var(--accent-primary)] block whitespace-nowrap">
-                                {lang === "EN" ? "student portal" : "छात्र पोर्टल"}
-                            </span>
+            {/* ── NAVIGATION 17: CONDENSING PILL NAVBAR WITH SCROLL-SPY ── */}
+            <div className={`sticky z-40 w-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isCondensed ? "top-3 px-4 sm:px-6" : "top-0 px-0"
+            }`}>
+                <header className={`mx-auto bg-[var(--bg-surface)]/92 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isCondensed
+                        ? "max-w-5xl rounded-full shadow-[var(--shadow-dock)] px-4 sm:px-5 h-[62px]"
+                        : "w-full rounded-none shadow-[var(--shadow-card)] px-4 sm:px-6 lg:px-8 h-[72px]"
+                }`}>
+                    <div className="h-full w-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
+                        {/* Leftmost: Logo & Name */}
+                        <div
+                            className="flex items-center gap-2.5 cursor-pointer justify-self-start"
+                            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                        >
+                            <Logo className={`${isCondensed ? "w-8 h-8" : "w-10 h-10"} rounded-full shrink-0 transition-all duration-300`} />
+                            <div className="leading-tight">
+                                <span className={`${isCondensed ? "text-sm sm:text-base" : "text-base sm:text-lg"} font-extrabold tracking-tight font-display block whitespace-nowrap transition-all duration-300`}>
+                                    Krishna Emitra
+                                </span>
+                                {!isCondensed && (
+                                    <span className="font-hand text-sm text-[var(--accent-primary)] block whitespace-nowrap">
+                                        {lang === "EN" ? "student portal" : "छात्र पोर्टल"}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Center: Scroll-Spy Pill Links */}
+                        <nav className="hidden md:flex items-center justify-center gap-1 justify-self-center">
+                            {navLinks.map(item => {
+                                const isActive = activeSection === item.id
+                                return (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => scrollToSection(item.id)}
+                                        className={`relative px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap border-0 bg-transparent cursor-pointer transition-colors ${
+                                            isActive ? "text-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                                        }`}
+                                    >
+                                        {isActive && (
+                                            <motion.span
+                                                layoutId="nav-scroll-spy-pill"
+                                                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                                className="absolute inset-0 rounded-full bg-[var(--bg-recessed)] -z-10"
+                                            />
+                                        )}
+                                        <span className="relative z-10">{item.label}</span>
+                                    </button>
+                                )
+                            })}
+                        </nav>
+
+                        {/* Rightmost: Theme, Language, Student Login */}
+                        <div className="flex items-center gap-2 justify-self-end">
+                            <ThemeToggle className={isCondensed ? "!w-10 !h-10" : ""} />
+
+                            <button
+                                onClick={toggleLanguage}
+                                className={`organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] text-xs font-bold shrink-0 ${
+                                    isCondensed ? "!min-h-[40px] px-3" : "px-4"
+                                }`}
+                                aria-label="Toggle Language"
+                            >
+                                <Globe size={16} className="text-[var(--accent-primary)]" />
+                                <span>{lang === "EN" ? "HI" : "EN"}</span>
+                            </button>
+
+                            {isLoggedIn ? (
+                                <button
+                                    onClick={() => navigate("/dashboard")}
+                                    className={`hidden sm:inline-flex organic-btn-primary rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 ${
+                                        isCondensed ? "!min-h-[40px] px-4" : "px-5"
+                                    }`}
+                                >
+                                    <User size={16} />
+                                    <span>{lang === "EN" ? "Dashboard" : "डैशबोर्ड"}</span>
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={triggerSignIn}
+                                    className={`hidden sm:inline-flex organic-btn-primary rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 ${
+                                        isCondensed ? "!min-h-[40px] px-4" : "px-5"
+                                    }`}
+                                >
+                                    <span>{lang === "EN" ? "Student Login" : "लॉगिन करें"}</span>
+                                    <ArrowRight size={16} />
+                                </button>
+                            )}
+
+                            <button
+                                onClick={() => setShowMobileMenu(!showMobileMenu)}
+                                className={`md:hidden rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer shrink-0 ${
+                                    isCondensed ? "w-10 h-10" : "w-12 h-12"
+                                }`}
+                                aria-label="Menu"
+                            >
+                                {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
+                            </button>
                         </div>
                     </div>
-
-                    {/* Center: Navigation Links */}
-                    <nav className="hidden md:flex items-center justify-center gap-1 justify-self-center">
-                        {[
-                            { id: "services-section", label: lang === "EN" ? "Services" : "सेवाएं" },
-                            { id: "onboarding-section", label: lang === "EN" ? "How it works" : "प्रक्रिया" },
-                            { id: "updates-section", label: lang === "EN" ? "Updates" : "अपडेट्स" },
-                            { id: "faq-section", label: "FAQ" },
-                        ].map(item => (
-                            <button
-                                key={item.id}
-                                onClick={() => scrollToSection(item.id)}
-                                className="organic-pill px-4 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)] bg-transparent whitespace-nowrap"
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                    </nav>
-
-                    {/* Rightmost: Theme, Language, Student Login */}
-                    <div className="flex items-center gap-2 justify-self-end">
-                        <ThemeToggle />
-
-                        <button
-                            onClick={toggleLanguage}
-                            className="organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] px-4 text-xs font-bold shrink-0"
-                            aria-label="Toggle Language"
-                        >
-                            <Globe size={18} className="text-[var(--accent-primary)]" />
-                            <span>{lang === "EN" ? "HI" : "EN"}</span>
-                        </button>
-
-                        {isLoggedIn ? (
-                            <button
-                                onClick={() => navigate("/dashboard")}
-                                className="hidden sm:inline-flex organic-btn-primary text-sm whitespace-nowrap shrink-0"
-                            >
-                                <User size={18} />
-                                <span>{lang === "EN" ? "Dashboard" : "डैशबोर्ड"}</span>
-                            </button>
-                        ) : (
-                            <button
-                                onClick={triggerSignIn}
-                                className="hidden sm:inline-flex organic-btn-primary text-sm whitespace-nowrap shrink-0"
-                            >
-                                <span>{lang === "EN" ? "Student Login" : "लॉगिन करें"}</span>
-                                <ArrowRight size={18} />
-                            </button>
-                        )}
-
-                        <button
-                            onClick={() => setShowMobileMenu(!showMobileMenu)}
-                            className="md:hidden w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer shrink-0"
-                            aria-label="Menu"
-                        >
-                            {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
-                        </button>
-                    </div>
-                </div>
+                </header>
 
                 <AnimatePresence>
                     {showMobileMenu && (
@@ -322,33 +376,34 @@ export default function Landing() {
                             initial={{ opacity: 0, y: -8 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
-                            className="md:hidden px-4 pb-4 space-y-2 bg-[var(--bg-surface)]"
+                            className={`md:hidden mt-2 mx-auto p-4 space-y-2 bg-[var(--bg-surface)] shadow-[var(--shadow-dock)] ${
+                                isCondensed ? "max-w-5xl rounded-[24px]" : "rounded-b-[24px]"
+                            }`}
                         >
-                            {[
-                                { id: "services-section", label: lang === "EN" ? "Services" : "सेवाएं" },
-                                { id: "onboarding-section", label: lang === "EN" ? "How it works" : "प्रक्रिया" },
-                                { id: "updates-section", label: lang === "EN" ? "Updates" : "अपडेट्स" },
-                                { id: "faq-section", label: "FAQ" },
-                            ].map(item => (
+                            {navLinks.map(item => (
                                 <button
                                     key={item.id}
                                     onClick={() => scrollToSection(item.id)}
-                                    className="w-full text-left min-h-[48px] px-4 rounded-[18px] bg-[var(--bg-recessed)]/60 font-bold text-sm text-[var(--text-primary)] border-0 cursor-pointer"
+                                    className={`w-full text-left min-h-[48px] px-4 rounded-[18px] font-bold text-sm border-0 cursor-pointer ${
+                                        activeSection === item.id
+                                            ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
+                                            : "bg-[var(--bg-recessed)]/60 text-[var(--text-primary)]"
+                                    }`}
                                 >
                                     {item.label}
                                 </button>
                             ))}
                             {isLoggedIn ? (
                                 <div className="flex gap-2 pt-1">
-                                    <button onClick={() => navigate("/dashboard")} className="organic-btn-primary flex-1">
+                                    <button onClick={() => navigate("/dashboard")} className="organic-btn-primary flex-1 rounded-full">
                                         {lang === "EN" ? "Open Dashboard" : "डैशबोर्ड खोलें"}
                                     </button>
-                                    <button onClick={logout} className="organic-btn-secondary px-4" aria-label="Logout">
+                                    <button onClick={logout} className="organic-btn-secondary px-4 rounded-full" aria-label="Logout">
                                         <LogOut size={18} />
                                     </button>
                                 </div>
                             ) : (
-                                <button onClick={triggerSignIn} className="organic-btn-primary w-full">
+                                <button onClick={triggerSignIn} className="organic-btn-primary w-full rounded-full">
                                     <span>{lang === "EN" ? "Student Login" : "छात्र लॉगिन"}</span>
                                     <ArrowRight size={18} />
                                 </button>
@@ -356,10 +411,10 @@ export default function Landing() {
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </header>
+            </div>
 
             {/* ── HERO SECTION ── */}
-            <section className="relative min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-12 text-center overflow-hidden">
+            <section id="hero-section" className="relative min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-12 text-center overflow-hidden">
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <GradientASCII
                         colors={isDark ? ['#064E3B', '#15803D', '#34D399', '#A7F3D0'] : ['#15803D', '#22C55E', '#DCFCE7', '#86EFAC']}
