@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from "motion/react";
-import { X, CheckCircle2, ArrowRight } from "lucide-react";
+import { X, CheckCircle2, ArrowRight, ExternalLink } from "lucide-react";
 import * as api from "../../api";
 
 const RegistrationModal = ({ isOpen, onClose, exams, config }) => {
@@ -12,7 +12,7 @@ const RegistrationModal = ({ isOpen, onClose, exams, config }) => {
     const handleSubmit = async () => {
         if (!formData.name.trim()) { setError('Naam likhna zaroori hai'); return }
         if (!/^[6-9]\d{9}$/.test(formData.phone)) { setError('Sahi 10-digit Indian Number daalein'); return }
-        
+
         setLoading(true)
         setError('')
         try {
@@ -22,7 +22,7 @@ const RegistrationModal = ({ isOpen, onClose, exams, config }) => {
             } else {
                 setError(data.error)
             }
-        } catch (err) {
+        } catch {
             setError('Registration failed. Phir se try karein.')
         } finally {
             setLoading(false)
@@ -33,57 +33,62 @@ const RegistrationModal = ({ isOpen, onClose, exams, config }) => {
         <AnimatePresence>
             {isOpen && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/45 backdrop-blur-sm"
                     />
-                    <motion.div 
-                        initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 50, scale: 0.95 }}
-                        className="relative w-full max-w-lg bg-white border border-black/10 p-5 md:p-12 shadow-2xl rounded-2xl md:rounded-3xl"
+                        exit={{ opacity: 0, y: 20, scale: 0.97 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative w-full max-w-lg bg-[var(--bg-surface)] text-[var(--text-primary)] p-6 md:p-10 shadow-[var(--shadow-dock)] rounded-[28px] z-10"
                     >
-                        <button onClick={onClose} className="absolute top-4 md:top-6 right-4 md:right-6 hover:rotate-90 transition-transform">
-                            <X size={18} />
+                        <button
+                            onClick={onClose}
+                            aria-label="Close"
+                            className="absolute top-5 right-5 w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer transition-transform active:scale-95"
+                        >
+                            <X size={20} />
                         </button>
 
                         {!success ? (
-                            <div className="space-y-6 md:space-y-8">
-                                <div className="space-y-1 md:space-y-2">
-                                    <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight">Abhi Register Karein</h2>
-                                    <p className="text-ink-3 text-[12px] md:text-sm italic">Sahi updates sahi samay par milenge.</p>
+                            <div className="space-y-6">
+                                <div className="space-y-1.5 pr-10">
+                                    <h2 className="text-2xl md:text-3xl font-display font-extrabold tracking-tight">Abhi Register Karein</h2>
+                                    <p className="font-hand text-xl text-[var(--accent-primary)]">Sahi updates sahi samay par milenge.</p>
                                 </div>
 
-                                <div className="space-y-6">
+                                <div className="space-y-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-ink-3">Aapka Naam</label>
-                                        <input 
-                                            type="text" 
+                                        <label className="text-xs font-bold text-[var(--text-muted)] ml-1">Aapka Naam</label>
+                                        <input
+                                            type="text"
                                             placeholder="Enter full name"
-                                            className="w-full border-b-2 border-black/10 py-3 focus:border-black outline-none transition-colors font-display text-lg"
+                                            className="organic-input w-full text-base"
                                             value={formData.name}
-                                            onChange={e => setFormData({...formData, name: e.target.value})}
+                                            onChange={e => setFormData({ ...formData, name: e.target.value })}
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-ink-3">Phone Number (+91)</label>
-                                        <input 
-                                            type="tel" 
+                                        <label className="text-xs font-bold text-[var(--text-muted)] ml-1">Phone Number (+91)</label>
+                                        <input
+                                            type="tel"
                                             placeholder="9876543210"
-                                            className="w-full border-b-2 border-black/10 py-3 focus:border-black outline-none transition-colors font-display text-lg"
+                                            className="organic-input w-full text-base font-metric"
                                             value={formData.phone}
-                                            onChange={e => setFormData({...formData, phone: e.target.value})}
+                                            onChange={e => setFormData({ ...formData, phone: e.target.value })}
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-ink-3">Exam Taiyari</label>
-                                        <select 
-                                            className="w-full border-b-2 border-black/10 py-3 focus:border-black outline-none bg-white transition-colors font-display text-lg appearance-none cursor-pointer"
+                                        <label className="text-xs font-bold text-[var(--text-muted)] ml-1">Exam Taiyari</label>
+                                        <select
+                                            className="organic-input w-full text-base cursor-pointer"
                                             value={formData.exam}
-                                            onChange={e => setFormData({...formData, exam: e.target.value})}
+                                            onChange={e => setFormData({ ...formData, exam: e.target.value })}
                                         >
                                             <option value="NONE">Koi ek chunein...</option>
                                             <option value="ALL">Sabhi Exams</option>
@@ -92,44 +97,41 @@ const RegistrationModal = ({ isOpen, onClose, exams, config }) => {
                                     </div>
                                 </div>
 
-                                {error && <p className="text-danger text-xs font-bold uppercase">{error}</p>}
+                                {error && (
+                                    <p className="bg-[var(--danger-soft)] text-[var(--danger)] px-4 py-3 rounded-[16px] text-xs font-bold">
+                                        {error}
+                                    </p>
+                                )}
 
-                                <button 
+                                <button
                                     onClick={handleSubmit}
                                     disabled={loading}
-                                    className="w-full bg-black text-white py-4 md:py-5 font-black uppercase tracking-widest text-[12px] md:text-[14px] hover:bg-black/90 transition-all flex items-center justify-center gap-3 active:scale-[0.98] rounded-xl"
+                                    className="organic-btn-primary w-full text-base"
                                 >
-                                    {loading ? 'Processing...' : 'Complete Registration'}
-                                    <ArrowRight size={16} />
+                                    <span>{loading ? 'Processing...' : 'Complete Registration'}</span>
+                                    <ArrowRight size={18} />
                                 </button>
                             </div>
                         ) : (
-                            <div className="text-center py-4 md:py-8 space-y-6 md:space-y-8">
-                                <div className="w-16 h-16 md:w-20 md:h-20 bg-success/10 text-success flex items-center justify-center rounded-full mx-auto">
-                                    <CheckCircle2 size={32} md:size={40} />
+                            <div className="text-center py-6 space-y-6">
+                                <div className="w-16 h-16 bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center rounded-[22px] mx-auto">
+                                    <CheckCircle2 size={34} />
                                 </div>
-                                <div className="space-y-2 md:space-y-4">
-                                    <h2 className="text-3xl md:text-4xl font-display font-bold">Setup Done!</h2>
-                                    <p className="text-ink-2 text-xs md:text-sm leading-relaxed">
+                                <div className="space-y-2">
+                                    <h2 className="text-2xl md:text-3xl font-display font-extrabold">Setup Done!</h2>
+                                    <p className="text-[var(--text-muted)] text-sm leading-relaxed">
                                         Aapka registration ho gaya hai. Ab aap real-time updates aur priority services pa sakte hain.
                                     </p>
                                 </div>
-                                <div className="grid gap-2 md:gap-3">
-                                    <a 
-                                        href={config.telegram_bot_url || "https://t.me/Kamlesh6377_bot"} 
-                                        target="_blank" 
-                                        className="w-full bg-black text-white py-3.5 md:py-4 font-black uppercase tracking-widest text-[11px] md:text-xs flex items-center justify-center gap-3 rounded-xl"
-                                    >
-                                        Join Telegram Bot <ArrowRight size={14} />
-                                    </a>
-                                    <a 
-                                        href={`https://wa.me/${config.whatsapp_number || '916377964293'}`} 
-                                        target="_blank" 
-                                        className="w-full border-2 border-black text-black py-3.5 md:py-4 font-black uppercase tracking-widest text-[11px] md:text-xs flex items-center justify-center gap-3 rounded-xl"
-                                    >
-                                        WhatsApp Help <ArrowRight size={14} />
-                                    </a>
-                                </div>
+                                <a
+                                    href={config.telegram_bot_url || "https://t.me/Kamlesh6377_bot"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="organic-btn-primary w-full no-underline"
+                                >
+                                    <span>Open Telegram Bot</span>
+                                    <ExternalLink size={18} />
+                                </a>
                             </div>
                         )}
                     </motion.div>

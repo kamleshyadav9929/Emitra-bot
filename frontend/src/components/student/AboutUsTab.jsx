@@ -1,77 +1,87 @@
 import { MapPin, MessageSquare, ShieldCheck } from "lucide-react"
+import { DairyCard, OrganicBadge } from "../common/OrganicUI"
 
-export default function AboutUsTab({
-    lang,
-    config
-}) {
+export default function AboutUsTab({ lang, config }) {
     return (
-        <div className="space-y-6 md:space-y-8 animate-fadeIn text-left relative z-10">
-            <div className="border-b border-white/5 pb-4">
-                <h2 className="text-lg md:text-xl font-black text-white font-display">
-                    {lang === 'EN' ? 'About Krishna Emitra Digital Seva' : 'कृष्णा ई-मित्र डिजिटल सेवा के बारे में'}
+        <div className="space-y-6 animate-organic-in text-left pb-24">
+            <div className="space-y-1">
+                <h2 className="text-2xl font-extrabold font-display">
+                    {lang === "EN" ? "About Krishna Emitra Digital Seva" : "कृष्णा ई-मित्र डिजिटल सेवा के बारे में"}
                 </h2>
-                <p className="text-[12px] text-slate-400 mt-0.5">
-                    {lang === 'EN' ? 'Rajasthan students unified desk support.' : 'राजस्थान के छात्रों के लिए एकीकृत डिजिटल सहायता डेस्क।'}
+                <p className="text-sm text-[var(--text-muted)]">
+                    {lang === "EN" ? "Rajasthan students unified desk support." : "राजस्थान के छात्रों के लिए एकीकृत डिजिटल सहायता डेस्क।"}
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-                {/* Center Location */}
-                <div className="bg-zinc-900/70 backdrop-blur-xl border border-white/10 rounded-[24px] p-4 md:p-6 shadow-sm hover:border-white/20 hover:shadow-lg transition-all duration-300 space-y-3 md:space-y-4 text-left">
-                    <h4 className="text-[13.5px] font-extrabold text-blue-400 uppercase tracking-wider font-display">
-                        {lang === 'EN' ? 'Center Location' : 'केंद्र का स्थान'}
-                    </h4>
-                    <p className="text-[12.5px] text-slate-300 font-semibold leading-relaxed">
-                        Ward No. 42, New Indra Colony,<br />Near Janki Tower, Sikar,<br />Rajasthan - 332001
-                    </p>
-                    <div className="pt-2">
-                        <a 
-                            href="https://www.google.com/maps/search/?api=1&query=ward+no+42+new+indra+colony+near+janki+tower+Sikar+Rajasthan+332001" target="_blank" rel="noopener noreferrer"
-                            className="px-4 py-1.5 md:py-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 text-[11px] font-semibold rounded-xl shadow-sm inline-flex items-center gap-1.5 transition-all cursor-pointer decoration-none"
-                        >
-                            {lang === 'EN' ? 'Get Directions' : 'दिशा-निर्देश प्राप्त करें'} <MapPin size={12} className="text-blue-400" />
-                        </a>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <DairyCard className="p-6 flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
+                        <div className="w-12 h-12 rounded-[18px] bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center">
+                            <MapPin size={22} />
+                        </div>
+                        <h4 className="text-lg font-extrabold font-display">
+                            {lang === "EN" ? "Center Location" : "केंद्र का स्थान"}
+                        </h4>
+                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                            Ward No. 42, New Indra Colony,<br />Near Janki Tower, Sikar,<br />Rajasthan - 332001
+                        </p>
                     </div>
-                </div>
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=ward+no+42+new+indra+colony+near+janki+tower+Sikar+Rajasthan+332001"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="organic-btn-secondary w-full no-underline text-xs"
+                    >
+                        <MapPin size={16} />
+                        <span>{lang === "EN" ? "Get Directions" : "दिशा-निर्देश प्राप्त करें"}</span>
+                    </a>
+                </DairyCard>
 
-                {/* Our Commitment */}
-                <div className="bg-zinc-900/70 backdrop-blur-xl border border-white/10 rounded-[24px] p-4 md:p-6 shadow-sm hover:border-white/20 hover:shadow-lg transition-all duration-300 space-y-3 md:space-y-4 text-left">
-                    <h4 className="text-[13.5px] font-extrabold text-blue-400 uppercase tracking-wider font-display">
-                        {lang === 'EN' ? 'Our Commitment' : 'हमारी प्रतिबद्धता'}
-                    </h4>
-                    <p className="text-[12.5px] text-slate-300 font-semibold leading-relaxed">
-                        {lang === 'EN'
-                            ? 'We ensure 100% secure form filings, instant status updates, and digital receipt delivery directly to your dashboard and WhatsApp.'
-                            : 'हम 100% सुरक्षित फॉर्म भरने, तत्काल स्थिति अपडेट और सीधे आपके डैशबोर्ड व व्हाट्सएप पर डिजिटल रसीद वितरण सुनिश्चित करते हैं।'}
-                    </p>
-                    <span className="text-[9.5px] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20 uppercase font-extrabold inline-flex items-center gap-1">
-                        <ShieldCheck size={10} />
-                        {lang === 'EN' ? 'Safe & Secure' : 'सुरक्षित और विश्वसनीय'}
-                    </span>
-                </div>
-
-                {/* WhatsApp Desk */}
-                <div className="bg-zinc-900/70 backdrop-blur-xl border border-white/10 rounded-[24px] p-4 md:p-6 shadow-sm hover:border-white/20 hover:shadow-lg transition-all duration-300 space-y-3 md:space-y-4 text-left">
-                    <h4 className="text-[13.5px] font-extrabold text-blue-400 uppercase tracking-wider font-display">
-                        {lang === 'EN' ? 'Direct WhatsApp Desk' : 'सीधा व्हाट्सएप डेस्क'}
-                    </h4>
-                    <p className="text-[12.5px] text-slate-300 font-semibold leading-relaxed">
-                        {lang === 'EN'
-                            ? 'Need quick manual support? Directly message our desk to verify fees or document uploads.'
-                            : 'त्वरित सहायता की आवश्यकता है? शुल्क या दस्तावेज़ अपलोड को सत्यापित करने के लिए हमारे डेस्क पर संदेश भेजें।'}
-                    </p>
-                    <div className="pt-2">
-                        <a 
-                            href={`https://wa.me/${config.whatsapp_number || "916377964293"}?text=Hello%20Krishna%20Emitra!%20I%20need%20assistance.`} 
-                            target="_blank" rel="noopener noreferrer"
-                            className="px-4.5 py-2 md:py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold rounded-xl inline-flex items-center gap-1.5 shadow-sm transition-all border-none cursor-pointer decoration-none"
-                        >
-                            {lang === 'EN' ? 'Chat on WhatsApp' : 'व्हाट्सएप पर चैट करें'} <MessageSquare size={13} />
-                        </a>
+                <DairyCard className="p-6 flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
+                        <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                            <ShieldCheck size={22} />
+                        </div>
+                        <h4 className="text-lg font-extrabold font-display">
+                            {lang === "EN" ? "Our Commitment" : "हमारी प्रतिबद्धता"}
+                        </h4>
+                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                            {lang === "EN"
+                                ? "We ensure 100% secure form filings, instant status updates, and digital receipt delivery directly to your dashboard and WhatsApp."
+                                : "हम 100% सुरक्षित फॉर्म भरने, तत्काल स्थिति अपडेट और सीधे आपके डैशबोर्ड व व्हाट्सएप पर डिजिटल रसीद वितरण सुनिश्चित करते हैं।"}
+                        </p>
                     </div>
-                </div>
+                    <OrganicBadge tone="soft" className="w-fit">
+                        <ShieldCheck size={14} />
+                        <span>{lang === "EN" ? "Safe & Secure" : "सुरक्षित और विश्वसनीय"}</span>
+                    </OrganicBadge>
+                </DairyCard>
+
+                <DairyCard className="p-6 flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
+                        <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] flex items-center justify-center">
+                            <MessageSquare size={22} />
+                        </div>
+                        <h4 className="text-lg font-extrabold font-display">
+                            {lang === "EN" ? "Direct WhatsApp Desk" : "सीधा व्हाट्सएप डेस्क"}
+                        </h4>
+                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                            {lang === "EN"
+                                ? "Need quick manual support? Directly message our desk to verify fees or document uploads."
+                                : "त्वरित सहायता की आवश्यकता है? शुल्क या दस्तावेज़ अपलोड को सत्यापित करने के लिए हमारे डेस्क पर संदेश भेजें।"}
+                        </p>
+                    </div>
+                    <a
+                        href={`https://wa.me/${config.whatsapp_number || "916377964293"}?text=Hello%20Krishna%20Emitra!%20I%20need%20assistance.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="organic-btn-primary w-full no-underline text-xs"
+                    >
+                        <MessageSquare size={16} />
+                        <span>{lang === "EN" ? "Chat on WhatsApp" : "व्हाट्सएप पर चैट करें"}</span>
+                    </a>
+                </DairyCard>
             </div>
         </div>
     )
 }
-

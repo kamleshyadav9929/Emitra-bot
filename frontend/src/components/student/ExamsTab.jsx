@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react"
-import { Search, CheckCircle2, Calendar, FileText, Bell } from "lucide-react"
+import { Search, CheckCircle2, Calendar, Bell, ArrowRight } from "lucide-react"
 import Fuse from "fuse.js"
+import { DairyCard, OrganicBadge } from "../common/OrganicUI"
 
 export default function ExamsTab({
     subscribedExams,
@@ -14,14 +15,11 @@ export default function ExamsTab({
     isLoggedIn
 }) {
     const [activeFilter, setActiveFilter] = useState("ALL")
-    const [tabMode, setTabMode] = useState("upcoming") // 'upcoming' | 'all'
-    const [toast, setToast] = useState(null)
+    const [tabMode, setTabMode] = useState("upcoming")
     const inputRef = useRef(null)
-    
-    // Derived categories from the filtered list (could be static too)
+
     const filterChips = ["ALL", "UG", "GOVT JOB", "MEDICAL", "ENGINEERING"]
 
-    // Keyboard shortcut / listener to focus search input
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === "/" && document.activeElement !== inputRef.current) {
@@ -36,7 +34,6 @@ export default function ExamsTab({
         return () => window.removeEventListener("keydown", handleKeyDown)
     }, [])
 
-    // Memoized Fuse instance
     const fuse = useMemo(() => {
         return new Fuse(filteredExamsList, {
             keys: ["name", "category"],
@@ -44,14 +41,11 @@ export default function ExamsTab({
         })
     }, [filteredExamsList])
 
-    // Memoized displayed exams
     const displayedExams = useMemo(() => {
         let list = filteredExamsList
-
         if (examSearch.trim()) {
             list = fuse.search(examSearch).map(res => res.item)
         }
-
         return list.filter(ex => {
             const cat = (ex.category || "UG").toUpperCase()
             if (activeFilter === "ALL") return true
@@ -68,157 +62,137 @@ export default function ExamsTab({
     const examsToRender = tabMode === "upcoming" ? upcomingExams : displayedExams
 
     return (
-        <div className="animate-fadeIn text-left pb-24 relative z-10">
-            <div className="space-y-4">
-                {/* Search Bar */}
-                <div className="sticky top-0 z-20 bg-[#050508]/80 backdrop-blur-md pb-3 pt-2">
-                    <div className="relative w-full">
-                        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                        <input 
-                            ref={inputRef}
-                            type="text"
-                            value={examSearch}
-                            onChange={e => setExamSearch(e.target.value)}
-                            placeholder="Search exams..."
-                            className="w-full bg-white/5 border border-white/10 text-white text-[13px] md:text-[14px] placeholder:text-slate-500 pl-11 pr-16 py-3 rounded-xl focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 shadow-sm font-semibold"
-                        />
-                        <div className="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1 pointer-events-none select-none">
-                            <kbd className="bg-white/5 text-slate-500 border border-white/10 px-1.5 py-0.5 rounded text-[10px] font-mono">[ / ]</kbd>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Internal Tabs */}
-                <div className="flex gap-2 p-1 bg-white/5 border border-white/10 rounded-xl mb-2">
-                    <button
-                        onClick={() => setTabMode("upcoming")}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                            tabMode === "upcoming" ? "bg-white/10 text-white shadow-sm" : "text-slate-400 hover:text-white"
-                        }`}
-                    >
-                        <Calendar size={16} /> Upcoming Exams
-                    </button>
-                    <button
-                        onClick={() => setTabMode("all")}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                            tabMode === "all" ? "bg-white/10 text-white shadow-sm" : "text-slate-400 hover:text-white"
-                        }`}
-                    >
-                        <Bell size={16} /> Exam Alerts
-                    </button>
-                </div>
-
-                {/* Horizontal Filter Chips */}
-                <div className="flex overflow-x-auto gap-2 pb-2 hide-scrollbar">
-                    {filterChips.map(chip => (
-                        <button
-                            key={chip}
-                            onClick={() => setActiveFilter(chip)}
-                            className={`px-4 py-1.5 rounded-full text-[12px] font-bold shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
-                                activeFilter === chip 
-                                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white" 
-                                    : "bg-white/5 border border-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
-                            }`}
-                        >
-                            {chip}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Exam List */}
-                {examsToRender.length === 0 ? (
-                    <div className="text-center py-12 text-slate-400 text-sm font-semibold">
-                        {tabMode === "upcoming" ? "No upcoming exams found in this category." : "No exams found for this category."}
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {examsToRender.map((ex, idx) => {
-                            const isSubscribed = subscribedExams.includes(ex.name)
-                            return (
-                                <div key={idx} className="bg-zinc-900/70 border border-white/10 p-4 rounded-xl shadow-sm relative flex flex-col justify-between hover:border-white/20 hover:shadow-md transition-all duration-300">
-                                    <div className="flex justify-between items-start mb-3">
-                                        <div className="pr-4">
-                                            <h4 className="text-[14px] font-bold text-slate-200 leading-snug line-clamp-2">{ex.name}</h4>
-                                            <span className="text-[10px] font-black tracking-widest text-slate-450 uppercase mt-1 inline-block">{ex.category || "UG"}</span>
-                                        </div>
-                                        {tabMode === "all" && isSubscribed && (
-                                            <div className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shrink-0">
-                                                <CheckCircle2 size={10} /> Subscribed
-                                            </div>
-                                        )}
-                                    </div>
-                                    
-                                    <div className="flex items-center gap-4 mb-4">
-                                        {ex.exam_date && (
-                                            <div>
-                                                <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-0.5">Exam Date</p>
-                                                <p className="text-xs font-bold text-slate-350">{new Date(ex.exam_date).toLocaleDateString("en-IN")}</p>
-                                            </div>
-                                        )}
-                                        {ex.end_date && (
-                                            <div>
-                                                <p className="text-[10px] text-red-400 uppercase tracking-widest font-bold mb-0.5">Last Date</p>
-                                                <p className="text-xs font-bold text-red-400">{new Date(ex.end_date).toLocaleDateString("en-IN")}</p>
-                                            </div>
-                                        )}
-                                    </div>
-                                    
-                                    <div className="flex items-center gap-2 mt-auto">
-                                        {tabMode === "all" ? (
-                                            <button
-                                                onClick={() => {
-                                                    if (!isLoggedIn) triggerSignIn()
-                                                    else {
-                                                        handleToggleExamSubscription(ex.name)
-                                                        setToast(isSubscribed ? `Unsubscribed from ${ex.name}` : `Subscribed to ${ex.name} alerts!`)
-                                                        setTimeout(() => setToast(null), 3000)
-                                                    }
-                                                }}
-                                                className={`flex-1 py-2.5 rounded-lg text-[12px] font-bold text-center transition-all cursor-pointer flex items-center justify-center gap-2 border-none ${
-                                                    isSubscribed 
-                                                        ? "bg-white/5 text-slate-400 hover:bg-white/10" 
-                                                        : "bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:bg-blue-500/20"
-                                                }`}
-                                            >
-                                                <Bell size={14} /> {isSubscribed ? "Unsubscribe" : "Subscribe to Alerts"}
-                                            </button>
-                                        ) : (
-                                            <>
-                                                <button
-                                                    onClick={() => {
-                                                        alert("Details will be available soon!")
-                                                    }}
-                                                    className="flex-1 py-2.5 rounded-lg text-[12px] font-bold text-center transition-colors bg-white/5 text-slate-300 hover:bg-white/10 border-none cursor-pointer flex items-center justify-center gap-2"
-                                                >
-                                                    <FileText size={14} /> View Details
-                                                </button>
-                                                <button
-                                                    onClick={() => {
-                                                        if (!isLoggedIn) triggerSignIn()
-                                                        else {
-                                                            setWizardExamName(ex.name)
-                                                            setIsWizardOpen(true)
-                                                        }
-                                                    }}
-                                                    className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-2.5 rounded-lg text-[12px] font-bold text-center shadow-sm border-none cursor-pointer transition-all flex items-center justify-center gap-2"
-                                                >
-                                                    <CheckCircle2 size={14} /> Fill Form
-                                                </button>
-                                            </>
-                                        )}
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </div>
-                )}
+        <div className="animate-organic-in text-left pb-24 space-y-5">
+            <div className="relative w-full">
+                <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
+                <input
+                    ref={inputRef}
+                    type="text"
+                    value={examSearch}
+                    onChange={e => setExamSearch(e.target.value)}
+                    placeholder="Search exams... (press /)"
+                    className="organic-input w-full pl-12 pr-14 text-sm"
+                />
+                <span className="hidden sm:inline-block absolute right-4 top-1/2 -translate-y-1/2 font-metric text-xs px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-muted)]">
+                    /
+                </span>
             </div>
 
-            {/* Toast Notification */}
-            {toast && (
-                <div className="fixed bottom-[80px] left-1/2 -translate-x-1/2 bg-zinc-900 border border-white/10 text-white px-5 py-2.5 rounded-full text-[12px] font-bold shadow-lg z-[100] animate-fadeIn whitespace-nowrap flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-emerald-400" />
-                    {toast}
+            {/* Pill Segmented Control */}
+            <div className="flex gap-2 p-1.5 bg-[var(--bg-recessed)] rounded-full">
+                <button
+                    onClick={() => setTabMode("upcoming")}
+                    className={`flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-full text-xs font-bold border-0 cursor-pointer transition-all ${
+                        tabMode === "upcoming"
+                            ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
+                            : "bg-transparent text-[var(--text-muted)]"
+                    }`}
+                >
+                    <Calendar size={16} />
+                    <span>Upcoming Exams</span>
+                </button>
+                <button
+                    onClick={() => setTabMode("all")}
+                    className={`flex-1 min-h-[44px] flex items-center justify-center gap-2 rounded-full text-xs font-bold border-0 cursor-pointer transition-all ${
+                        tabMode === "all"
+                            ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
+                            : "bg-transparent text-[var(--text-muted)]"
+                    }`}
+                >
+                    <Bell size={16} />
+                    <span>All Exam Alerts</span>
+                </button>
+            </div>
+
+            {/* Filter Chips */}
+            <div className="flex flex-wrap gap-2">
+                {filterChips.map(chip => (
+                    <button
+                        key={chip}
+                        onClick={() => setActiveFilter(chip)}
+                        className={`organic-pill text-xs px-4 ${
+                            activeFilter === chip
+                                ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
+                                : "bg-[var(--bg-recessed)] text-[var(--text-muted)]"
+                        }`}
+                    >
+                        {chip}
+                    </button>
+                ))}
+            </div>
+
+            {/* Exam List */}
+            {examsToRender.length === 0 ? (
+                <DairyCard className="text-center py-12">
+                    <p className="text-sm font-semibold text-[var(--text-muted)]">
+                        {tabMode === "upcoming" ? "No upcoming exams found in this category." : "No exams found for this category."}
+                    </p>
+                </DairyCard>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {examsToRender.map((ex, idx) => {
+                        const isSubscribed = subscribedExams.includes(ex.name)
+                        return (
+                            <DairyCard key={ex.id || idx} className="flex flex-col justify-between gap-4 p-5">
+                                <div className="flex justify-between items-start gap-3">
+                                    <div>
+                                        <h4 className="text-base font-extrabold font-display leading-snug">{ex.name}</h4>
+                                        <OrganicBadge tone="recessed" className="mt-2">{ex.category || "UG"}</OrganicBadge>
+                                    </div>
+                                    {isSubscribed && (
+                                        <OrganicBadge tone="soft">
+                                            <CheckCircle2 size={14} />
+                                            <span>Subscribed</span>
+                                        </OrganicBadge>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-5">
+                                    {ex.exam_date && (
+                                        <div>
+                                            <p className="text-[11px] font-bold text-[var(--text-muted)]">Exam Date</p>
+                                            <p className="font-metric text-sm font-bold">
+                                                {new Date(ex.exam_date).toLocaleDateString("en-IN")}
+                                            </p>
+                                        </div>
+                                    )}
+                                    {ex.end_date && (
+                                        <div>
+                                            <p className="text-[11px] font-bold text-[var(--accent-warm)]">Last Date</p>
+                                            <p className="font-metric text-sm font-bold text-[var(--accent-warm)]">
+                                                {new Date(ex.end_date).toLocaleDateString("en-IN")}
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div className="flex items-center gap-2.5 pt-1">
+                                    <button
+                                        onClick={() => {
+                                            if (!isLoggedIn) triggerSignIn()
+                                            else {
+                                                setWizardExamName(ex.name)
+                                                setIsWizardOpen(true)
+                                            }
+                                        }}
+                                        className="organic-btn-primary flex-1 text-xs min-h-[46px]"
+                                    >
+                                        <span>Fill Form</span>
+                                        <ArrowRight size={16} />
+                                    </button>
+                                    <button
+                                        onClick={() => handleToggleExamSubscription(ex.name)}
+                                        className={`organic-btn-secondary text-xs min-h-[46px] px-4 ${
+                                            isSubscribed ? "bg-[var(--accent-soft)] text-[var(--accent-primary)]" : ""
+                                        }`}
+                                    >
+                                        <Bell size={16} />
+                                        <span>{isSubscribed ? "Alert On" : "Get Alerts"}</span>
+                                    </button>
+                                </div>
+                            </DairyCard>
+                        )
+                    })}
                 </div>
             )}
         </div>
