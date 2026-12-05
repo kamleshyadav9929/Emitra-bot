@@ -18,6 +18,7 @@ import GradientASCII from "../../components/common/GradientASCII"
 import HoloCard from "../../components/common/HoloCard"
 import TextLoop from "../../components/common/TextLoop"
 import Grainient from "../../components/common/Grainient"
+import ReflectiveCard from "../../components/common/ReflectiveCard"
 import { DairyCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
 
 const formatTelegramMessage = (text) => {
@@ -517,79 +518,124 @@ export default function Landing() {
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <DairyCard interactive onClick={handleJoinWhatsApp} className="flex flex-col justify-between gap-5">
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center">
-                                    <MessageSquare size={22} />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <ReflectiveCard
+                        theme={isDark ? "dark" : "light"}
+                        tint={isDark ? "#34D399" : "#ffffff"}
+                        metalness={1}
+                        roughness={0.3}
+                        blurStrength={6}
+                        shine={1}
+                        glare={0.5}
+                        width="100%"
+                        height="auto"
+                        radius={24}
+                        onClick={handleJoinWhatsApp}
+                        className="min-h-[290px]"
+                    >
+                        <div className="flex flex-col justify-between h-full gap-5">
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                                        <MessageSquare size={22} />
+                                    </div>
+                                    <OrganicBadge tone={step1Done ? "soft" : "recessed"}>
+                                        {step1Done ? <><Check size={14} /> Done</> : "Step 01"}
+                                    </OrganicBadge>
                                 </div>
-                                <OrganicBadge tone={step1Done ? "soft" : "recessed"}>
-                                    {step1Done ? <><Check size={14} /> Done</> : "Step 01"}
-                                </OrganicBadge>
+                                <h3 className="text-lg font-extrabold font-display">
+                                    {lang === "EN" ? "Join WhatsApp Broadcast" : "व्हाट्सएप ब्रॉडकास्ट से जुड़ें"}
+                                </h3>
+                                <p className="text-sm opacity-75 leading-relaxed">
+                                    {lang === "EN"
+                                        ? "Get instant admit card & result reminders directly on WhatsApp."
+                                        : "सीधे व्हाट्सएप पर एडमिट कार्ड और रिजल्ट रिमाइंडर पाएं।"}
+                                </p>
                             </div>
-                            <h3 className="text-lg font-extrabold font-display">
-                                {lang === "EN" ? "Join WhatsApp Broadcast" : "व्हाट्सएप ब्रॉडकास्ट से जुड़ें"}
-                            </h3>
-                            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                                {lang === "EN"
-                                    ? "Get instant admit card & result reminders directly on WhatsApp."
-                                    : "सीधे व्हाट्सएप पर एडमिट कार्ड और रिजल्ट रिमाइंडर पाएं।"}
-                            </p>
+                            <div className="organic-btn-secondary w-full justify-between px-4">
+                                <span>{lang === "EN" ? "Open WhatsApp" : "व्हाट्सएप खोलें"}</span>
+                                <ExternalLink size={18} />
+                            </div>
                         </div>
-                        <div className="organic-btn-secondary w-full justify-between px-4">
-                            <span>{lang === "EN" ? "Open WhatsApp" : "व्हाट्सएप खोलें"}</span>
-                            <ExternalLink size={18} />
-                        </div>
-                    </DairyCard>
+                    </ReflectiveCard>
 
-                    <DairyCard interactive onClick={handleJoinTelegram} className="flex flex-col justify-between gap-5">
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <div className="w-12 h-12 rounded-[18px] bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center">
-                                    <Send size={22} />
+                    <ReflectiveCard
+                        theme={isDark ? "dark" : "light"}
+                        tint={isDark ? "#38BDF8" : "#ffffff"}
+                        metalness={1}
+                        roughness={0.3}
+                        blurStrength={6}
+                        shine={1}
+                        glare={0.5}
+                        width="100%"
+                        height="auto"
+                        radius={24}
+                        onClick={handleJoinTelegram}
+                        className="min-h-[290px]"
+                    >
+                        <div className="flex flex-col justify-between h-full gap-5">
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center">
+                                        <Send size={22} />
+                                    </div>
+                                    <OrganicBadge tone={step2Done ? "soft" : activeStep === 2 ? "warm" : "recessed"}>
+                                        {step2Done ? <><Check size={14} /> Done</> : "Step 02"}
+                                    </OrganicBadge>
                                 </div>
-                                <OrganicBadge tone={step2Done ? "soft" : activeStep === 2 ? "warm" : "recessed"}>
-                                    {step2Done ? <><Check size={14} /> Done</> : "Step 02"}
-                                </OrganicBadge>
+                                <h3 className="text-lg font-extrabold font-display">
+                                    {lang === "EN" ? "Start Telegram Bot" : "टेलीग्राम बॉट शुरू करें"}
+                                </h3>
+                                <p className="text-sm opacity-75 leading-relaxed">
+                                    {lang === "EN"
+                                        ? "One-tap login, PDF downloads, and automated exam form tracking."
+                                        : "वन-टैप लॉगिन, पीडीएफ डाउनलोड और परीक्षा फॉर्म ट्रैकिंग।"}
+                                </p>
                             </div>
-                            <h3 className="text-lg font-extrabold font-display">
-                                {lang === "EN" ? "Start Telegram Bot" : "टेलीग्राम बॉट शुरू करें"}
-                            </h3>
-                            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                                {lang === "EN"
-                                    ? "One-tap login, PDF downloads, and automated exam form tracking."
-                                    : "वन-टैप लॉगिन, पीडीएफ डाउनलोड और परीक्षा फॉर्म ट्रैकिंग।"}
-                            </p>
+                            <div className="organic-btn-secondary w-full justify-between px-4">
+                                <span>{lang === "EN" ? "Open Bot" : "बॉट खोलें"}</span>
+                                <ExternalLink size={18} />
+                            </div>
                         </div>
-                        <div className="organic-btn-secondary w-full justify-between px-4">
-                            <span>{lang === "EN" ? "Open Bot" : "बॉट खोलें"}</span>
-                            <ExternalLink size={18} />
-                        </div>
-                    </DairyCard>
+                    </ReflectiveCard>
 
-                    <DairyCard interactive onClick={triggerSignIn} className="flex flex-col justify-between gap-5">
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] flex items-center justify-center">
-                                    <ClipboardCheck size={22} />
+                    <ReflectiveCard
+                        theme={isDark ? "dark" : "light"}
+                        tint={isDark ? "#FBBF24" : "#ffffff"}
+                        metalness={1}
+                        roughness={0.3}
+                        blurStrength={6}
+                        shine={1}
+                        glare={0.5}
+                        width="100%"
+                        height="auto"
+                        radius={24}
+                        onClick={triggerSignIn}
+                        className="min-h-[290px]"
+                    >
+                        <div className="flex flex-col justify-between h-full gap-5">
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div className="w-12 h-12 rounded-[18px] bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] flex items-center justify-center">
+                                        <ClipboardCheck size={22} />
+                                    </div>
+                                    <OrganicBadge tone="recessed">Step 03</OrganicBadge>
                                 </div>
-                                <OrganicBadge tone="recessed">Step 03</OrganicBadge>
+                                <h3 className="text-lg font-extrabold font-display">
+                                    {lang === "EN" ? "Open Student Panel" : "स्टूडेंट पैनल खोलें"}
+                                </h3>
+                                <p className="text-sm opacity-75 leading-relaxed">
+                                    {lang === "EN"
+                                        ? "Track every form, request e-Mitra services, and view your receipts."
+                                        : "हर फॉर्म को ट्रैक करें, ई-मित्र सेवाएं मांगें और रसीदें देखें।"}
+                                </p>
                             </div>
-                            <h3 className="text-lg font-extrabold font-display">
-                                {lang === "EN" ? "Open Student Panel" : "स्टूडेंट पैनल खोलें"}
-                            </h3>
-                            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                                {lang === "EN"
-                                    ? "Track every form, request e-Mitra services, and view your receipts."
-                                    : "हर फॉर्म को ट्रैक करें, ई-मित्र सेवाएं मांगें और रसीदें देखें।"}
-                            </p>
+                            <div className="organic-btn-primary w-full justify-between px-4">
+                                <span>{isLoggedIn ? (lang === "EN" ? "Go to Dashboard" : "डैशबोर्ड") : (lang === "EN" ? "Sign In Now" : "साइन इन करें")}</span>
+                                <ArrowRight size={18} />
+                            </div>
                         </div>
-                        <div className="organic-btn-primary w-full justify-between px-4">
-                            <span>{isLoggedIn ? (lang === "EN" ? "Go to Dashboard" : "डैशबोर्ड") : (lang === "EN" ? "Sign In Now" : "साइन इन करें")}</span>
-                            <ArrowRight size={18} />
-                        </div>
-                    </DairyCard>
+                    </ReflectiveCard>
                 </div>
                 </div>
             </section>
