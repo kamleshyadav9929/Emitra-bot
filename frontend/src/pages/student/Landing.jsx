@@ -371,106 +371,49 @@ export default function Landing() {
             </div>
 
             {/* ── HERO SECTION ── */}
-            <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-14">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <div className="lg:col-span-7 space-y-6 animate-organic-in">
-                        <OrganicBadge tone="soft">
-                            <Shield size={16} />
-                            <span>{lang === "EN" ? "Verified Digital e-Mitra Bureau" : "सत्यापित डिजिटल ई-मित्र केंद्र"}</span>
-                        </OrganicBadge>
+            <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-14 text-center">
+                <div className="flex flex-col items-center space-y-6 animate-organic-in">
+                    <OrganicBadge tone="soft">
+                        <Shield size={16} />
+                        <span>{lang === "EN" ? "Verified Digital e-Mitra Bureau" : "सत्यापित डिजिटल ई-मित्र केंद्र"}</span>
+                    </OrganicBadge>
 
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
-                            {lang === "EN"
-                                ? "Skip the kiosk queue. File every exam & govt form online."
-                                : "कियोस्क की कतार छोड़ें। हर परीक्षा और सरकारी फॉर्म ऑनलाइन भरें।"}
-                        </h1>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
+                        {lang === "EN"
+                            ? "Skip the kiosk queue. File every exam & govt form online."
+                            : "कियोस्क की कतार छोड़ें। हर परीक्षा और सरकारी फॉर्म ऑनलाइन भरें।"}
+                    </h1>
 
-                        <p className="font-editorial text-xl sm:text-2xl text-[var(--text-muted)] max-w-xl">
-                            {lang === "EN"
-                                ? "Real-time exam deadlines, verified form filing, and instant Telegram + WhatsApp status alerts — built for students."
-                                : "रीयल-टाइम परीक्षा तिथियां, सत्यापित फॉर्म फाइलिंग और तुरंत टेलीग्राम व व्हाट्सएप अलर्ट।"}
-                        </p>
+                    <p className="font-editorial text-xl sm:text-2xl text-[var(--text-muted)] max-w-2xl mx-auto">
+                        {lang === "EN"
+                            ? "Real-time exam deadlines, verified form filing, and instant Telegram + WhatsApp status alerts — built for students."
+                            : "रीयल-टाइम परीक्षा तिथियां, सत्यापित फॉर्म फाइलिंग और तुरंत टेलीग्राम व व्हाट्सएप अलर्ट।"}
+                    </p>
 
-                        <div className="flex flex-wrap items-center gap-4 pt-2">
-                            {isLoggedIn ? (
-                                <button onClick={() => navigate("/dashboard")} className="organic-btn-primary text-base px-7">
-                                    <span>{lang === "EN" ? "Go to Student Panel" : "स्टूडेंट पैनल खोलें"}</span>
-                                    <ArrowRight size={20} />
-                                </button>
-                            ) : (
-                                <button onClick={triggerSignIn} className="organic-btn-primary text-base px-7">
-                                    <span>{lang === "EN" ? "Get Started Free" : "मुफ्त शुरू करें"}</span>
-                                    <ArrowRight size={20} />
-                                </button>
-                            )}
-
-                            <button
-                                onClick={() => scrollToSection("services-section")}
-                                className="organic-btn-secondary text-base px-6"
-                            >
-                                <span>{lang === "EN" ? "Browse Services" : "सेवाएं देखें"}</span>
+                    <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                        {isLoggedIn ? (
+                            <button onClick={() => navigate("/dashboard")} className="organic-btn-primary text-base px-7">
+                                <span>{lang === "EN" ? "Go to Student Panel" : "स्टूडेंट पैनल खोलें"}</span>
+                                <ArrowRight size={20} />
                             </button>
+                        ) : (
+                            <button onClick={triggerSignIn} className="organic-btn-primary text-base px-7">
+                                <span>{lang === "EN" ? "Get Started Free" : "मुफ्त शुरू करें"}</span>
+                                <ArrowRight size={20} />
+                            </button>
+                        )}
 
-                            <SquigglyArrow
-                                label={lang === "EN" ? "takes 30 sec!" : "सिर्फ 30 सेकंड!"}
-                                className="hidden sm:inline-flex"
-                            />
-                        </div>
-                    </div>
+                        <button
+                            onClick={() => scrollToSection("services-section")}
+                            className="organic-btn-secondary text-base px-6"
+                        >
+                            <span>{lang === "EN" ? "Browse Services" : "सेवाएं देखें"}</span>
+                        </button>
 
-                    <div className="lg:col-span-5 pt-4 animate-organic-in">
-                        <StackedHeroCard withWave className="space-y-5">
-                            <div className="flex items-center justify-between">
-                                <span className="font-hand text-2xl font-bold opacity-95">
-                                    {lang === "EN" ? "Live right now" : "लाइव अपडेट"}
-                                </span>
-                                <span className="px-3 py-1 rounded-full bg-white/15 text-xs font-bold font-metric">
-                                    {exams.length} {lang === "EN" ? "Exams" : "परीक्षाएं"}
-                                </span>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-3">
-                                <div className="rounded-[20px] bg-white/15 p-4">
-                                    <div className="font-metric text-3xl font-bold tabular-nums">{totalServiceCount || "40+"}</div>
-                                    <div className="text-xs font-semibold opacity-90 mt-1">
-                                        {lang === "EN" ? "e-Mitra Services" : "ई-मित्र सेवाएं"}
-                                    </div>
-                                </div>
-                                <div className="rounded-[20px] bg-white/15 p-4">
-                                    <div className="font-metric text-3xl font-bold tabular-nums">{upcomingDeadlines.length}</div>
-                                    <div className="text-xs font-semibold opacity-90 mt-1">
-                                        {lang === "EN" ? "Active Deadlines" : "सक्रिय अंतिम तिथियां"}
-                                    </div>
-                                </div>
-                            </div>
-
-                            {upcomingDeadlines.length > 0 && (
-                                <div className="rounded-[20px] bg-black/15 p-4 space-y-2.5">
-                                    <div className="flex items-center justify-between text-xs font-bold opacity-90">
-                                        <span className="flex items-center gap-1.5">
-                                            <Clock size={16} />
-                                            {lang === "EN" ? "Closing Soon" : "जल्द बंद होने वाले"}
-                                        </span>
-                                        <button
-                                            onClick={() => scrollToSection("updates-section")}
-                                            className="underline bg-transparent border-0 text-current cursor-pointer text-xs font-bold"
-                                        >
-                                            {lang === "EN" ? "View all" : "सभी देखें"}
-                                        </button>
-                                    </div>
-                                    <div className="space-y-2">
-                                        {upcomingDeadlines.slice(0, 3).map(ex => (
-                                            <div key={ex.id} className="flex items-center justify-between gap-2 text-sm">
-                                                <span className="font-bold truncate">{ex.name}</span>
-                                                <span className="font-metric text-xs bg-white/20 px-2.5 py-0.5 rounded-full shrink-0">
-                                                    {new Date(ex.end_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </StackedHeroCard>
+                        <SquigglyArrow
+                            label={lang === "EN" ? "takes 30 sec!" : "सिर्फ 30 सेकंड!"}
+                            className="hidden sm:inline-flex"
+                        />
                     </div>
                 </div>
             </section>
