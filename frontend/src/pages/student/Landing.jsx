@@ -355,11 +355,6 @@ export default function Landing() {
             {/* ── HERO SECTION ── */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-14 text-center">
                 <div className="flex flex-col items-center space-y-6 animate-organic-in">
-                    <OrganicBadge tone="soft">
-                        <Shield size={16} />
-                        <span>{lang === "EN" ? "Verified Digital e-Mitra Bureau" : "सत्यापित डिजिटल ई-मित्र केंद्र"}</span>
-                    </OrganicBadge>
-
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
                         {lang === "EN"
                             ? "Skip the kiosk queue. File every exam & govt form online."
