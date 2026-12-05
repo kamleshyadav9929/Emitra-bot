@@ -16,6 +16,7 @@ import * as api from "../../api"
 import Logo from "../../components/common/Logo"
 import GradientASCII from "../../components/common/GradientASCII"
 import HoloCard from "../../components/common/HoloCard"
+import TextLoop from "../../components/common/TextLoop"
 import { DairyCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
 
 const formatTelegramMessage = (text) => {
@@ -409,6 +410,29 @@ export default function Landing() {
                         />
                     </div>
                 </div>
+            </section>
+
+            {/* ── TEXT LOOP RIBBON ── */}
+            <section className="w-full py-2 overflow-hidden">
+                <TextLoop
+                    text={lang === "EN" ? "Krishna Emitra ✦ Exam Forms ✦ Instant Alerts ✦ Digital Seva" : "कृष्णा ई-मित्र ✦ परीक्षा फॉर्म ✦ त्वरित अलर्ट ✦ डिजिटल सेवा"}
+                    shape="wave"
+                    speed={90}
+                    direction="forward"
+                    separator="✦"
+                    curviness={70}
+                    tilt={0}
+                    fontSize={42}
+                    fontWeight={800}
+                    letterSpacing={2}
+                    uppercase
+                    ribbon
+                    ribbonColor={isDark ? "#34D399" : "#15803D"}
+                    color={isDark ? "#0A110E" : "#FFFFFF"}
+                    ribbonWidth={82}
+                    edgeFade={0.18}
+                    pauseOnHover
+                />
             </section>
 
             {/* ── 3-STEP ONBOARDING FLOW ── */}
