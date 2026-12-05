@@ -429,7 +429,7 @@ export default function Landing() {
                         frame={4}
                         edgeSparkle={0.95}
                         intensity={0.95}
-                        glare={0.6}
+                        glare={0.65}
                         scale={1.15}
                         radius={24}
                         tiltMax={14}
@@ -437,11 +437,11 @@ export default function Landing() {
                         onClick={handleJoinWhatsApp}
                         className="h-full"
                     >
-                        <div className="p-3 h-full bg-[#DCE6DF] dark:bg-[#192921]">
-                            <div className="h-full rounded-[18px] bg-[#DCFCE7] dark:bg-[#112A1D] p-4 flex flex-col justify-between gap-3.5">
+                        <div className="p-3 h-full bg-[var(--bg-recessed)]">
+                            <div className="h-full rounded-[18px] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 min-w-0">
-                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-primary)]">
+                                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-primary)]">
                                             STEP 01
                                         </span>
                                         <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
@@ -453,14 +453,14 @@ export default function Landing() {
                                     </OrganicBadge>
                                 </div>
 
-                                <div className="rounded-[14px] bg-gradient-to-br from-[#15803D] to-[#22C55E] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#15803D] to-[#22C55E] p-5 flex flex-col items-center justify-center gap-2 text-white">
                                     <MessageSquare size={36} strokeWidth={2.2} />
                                     <span className="font-hand text-xl font-bold">
                                         {lang === "EN" ? "Instant Broadcasts" : "तुरंत ब्रॉडकास्ट"}
                                     </span>
                                 </div>
 
-                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                <div className="px-3 py-1 rounded-full bg-[var(--bg-recessed)] text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
                                     Admit Cards · Exam Dates · Results
                                 </div>
 
@@ -484,7 +484,7 @@ export default function Landing() {
                         frame={4}
                         edgeSparkle={0.95}
                         intensity={0.95}
-                        glare={0.6}
+                        glare={0.65}
                         scale={1.15}
                         radius={24}
                         tiltMax={14}
@@ -492,11 +492,11 @@ export default function Landing() {
                         onClick={handleJoinTelegram}
                         className="h-full"
                     >
-                        <div className="p-3 h-full bg-[#DCE4EC] dark:bg-[#19242E]">
-                            <div className="h-full rounded-[18px] bg-[#E0F2FE] dark:bg-[#102333] p-4 flex flex-col justify-between gap-3.5">
+                        <div className="p-3 h-full bg-[var(--bg-recessed)]">
+                            <div className="h-full rounded-[18px] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 min-w-0">
-                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--info)]">
+                                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--info-soft)] text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--info)]">
                                             STEP 02
                                         </span>
                                         <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
@@ -508,14 +508,14 @@ export default function Landing() {
                                     </OrganicBadge>
                                 </div>
 
-                                <div className="rounded-[14px] bg-gradient-to-br from-[#0284C7] to-[#38BDF8] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#0284C7] to-[#38BDF8] p-5 flex flex-col items-center justify-center gap-2 text-white">
                                     <Send size={36} strokeWidth={2.2} />
                                     <span className="font-hand text-xl font-bold">
                                         {lang === "EN" ? "One-Tap Login" : "वन-टैप लॉगिन"}
                                     </span>
                                 </div>
 
-                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                <div className="px-3 py-1 rounded-full bg-[var(--bg-recessed)] text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
                                     PDF Downloads · Form Tracking
                                 </div>
 
@@ -525,7 +525,7 @@ export default function Landing() {
                                         : "वन-टैप लॉगिन, पीडीएफ डाउनलोड और परीक्षा फॉर्म ट्रैकिंग।"}
                                 </p>
 
-                                <div className="organic-btn-secondary w-full justify-between px-4 min-h-[44px] text-xs bg-white/85 dark:bg-white/10 text-[var(--info)]">
+                                <div className="organic-btn-secondary w-full justify-between px-4 min-h-[44px] text-xs bg-[var(--info-soft)] text-[var(--info)]">
                                     <span>{lang === "EN" ? "Open Bot" : "बॉट खोलें"}</span>
                                     <ExternalLink size={16} />
                                 </div>
@@ -539,7 +539,7 @@ export default function Landing() {
                         frame={4}
                         edgeSparkle={0.95}
                         intensity={0.95}
-                        glare={0.6}
+                        glare={0.65}
                         scale={1.15}
                         radius={24}
                         tiltMax={14}
@@ -547,11 +547,11 @@ export default function Landing() {
                         onClick={triggerSignIn}
                         className="h-full"
                     >
-                        <div className="p-3 h-full bg-[#EAE3D5] dark:bg-[#2B2418]">
-                            <div className="h-full rounded-[18px] bg-[#FEF3C7] dark:bg-[#2A2010] p-4 flex flex-col justify-between gap-3.5">
+                        <div className="p-3 h-full bg-[var(--bg-recessed)]">
+                            <div className="h-full rounded-[18px] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 min-w-0">
-                                        <span className="px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-warm)]">
+                                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-warm-soft)] text-[10px] font-extrabold font-metric uppercase tracking-wider text-[var(--accent-warm)]">
                                             STEP 03
                                         </span>
                                         <h3 className="text-base font-extrabold font-display truncate text-[var(--text-primary)]">
@@ -561,14 +561,14 @@ export default function Landing() {
                                     <OrganicBadge tone="warm">Portal</OrganicBadge>
                                 </div>
 
-                                <div className="rounded-[14px] bg-gradient-to-br from-[#D97706] to-[#F59E0B] p-5 flex flex-col items-center justify-center gap-2 text-white shadow-inner">
+                                <div className="rounded-[14px] bg-gradient-to-br from-[#D97706] to-[#F59E0B] p-5 flex flex-col items-center justify-center gap-2 text-white">
                                     <ClipboardCheck size={36} strokeWidth={2.2} />
                                     <span className="font-hand text-xl font-bold">
                                         {lang === "EN" ? "Track Everything" : "सब कुछ ट्रैक करें"}
                                     </span>
                                 </div>
 
-                                <div className="px-3 py-1 rounded-full bg-white/75 dark:bg-black/25 text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
+                                <div className="px-3 py-1 rounded-full bg-[var(--bg-recessed)] text-center font-metric text-[11px] font-bold text-[var(--text-muted)]">
                                     Status · Receipts · Services
                                 </div>
 

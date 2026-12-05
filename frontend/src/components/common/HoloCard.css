@@ -103,12 +103,7 @@
 
 .holo-card--fluid[data-ready] .holo-card__face canvas {
   z-index: 3;
-  opacity: 0.58;
-  mix-blend-mode: screen;
-}
-
-[data-theme="dark"] .holo-card--fluid[data-ready] .holo-card__face canvas {
-  opacity: 0.72;
+  opacity: 0.92;
   mix-blend-mode: screen;
 }
 
