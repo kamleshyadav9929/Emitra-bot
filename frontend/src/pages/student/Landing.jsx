@@ -413,7 +413,7 @@ export default function Landing() {
             </section>
 
             {/* ── TEXT LOOP RIBBON ── */}
-            <section className="w-full overflow-hidden -my-14 sm:-my-24 lg:-my-32 pointer-events-auto">
+            <section className="w-full overflow-hidden py-2">
                 <TextLoop
                     text={lang === "EN" ? "Krishna Emitra ✦ Exam Forms ✦ Instant Alerts ✦ Digital Seva" : "कृष्णा ई-मित्र ✦ परीक्षा फॉर्म ✦ त्वरित अलर्ट ✦ डिजिटल सेवा"}
                     shape="wave"
@@ -430,6 +430,7 @@ export default function Landing() {
                     ribbonColor={isDark ? "#34D399" : "#15803D"}
                     color={isDark ? "#0A110E" : "#FFFFFF"}
                     ribbonWidth={44}
+                    viewHeight={116}
                     edgeFade={0.18}
                     pauseOnHover
                 />

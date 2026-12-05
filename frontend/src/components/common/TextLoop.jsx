@@ -134,6 +134,7 @@ const TextLoop = ({
   scrollBoost = 0,
   outline = false,
   outlineWidth = 1.5,
+  viewHeight = VIEW_H,
   className = '',
   style = {}
 }) => {
@@ -459,7 +460,7 @@ const TextLoop = ({
       <svg
         ref={svgRef}
         className="text-loop-svg"
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        viewBox={`0 ${(VIEW_H - viewHeight) / 2} ${VIEW_W} ${viewHeight}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={text}
