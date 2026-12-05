@@ -258,20 +258,22 @@ export default function Landing() {
         <div ref={pageRef} className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-clip relative pb-12">
             {/* ── TOP NAVBAR ── */}
             <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/95 backdrop-blur-md shadow-[var(--shadow-card)]">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-                        <Logo className="w-10 h-10 rounded-full" />
+                <div className="w-full px-4 sm:px-6 lg:px-8 h-[72px] grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+                    {/* Leftmost: Logo & Name */}
+                    <div className="flex items-center gap-3 cursor-pointer justify-self-start" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+                        <Logo className="w-10 h-10 rounded-full shrink-0" />
                         <div className="leading-tight">
-                            <span className="text-base sm:text-lg font-extrabold tracking-tight font-display block">
+                            <span className="text-base sm:text-lg font-extrabold tracking-tight font-display block whitespace-nowrap">
                                 Krishna Emitra
                             </span>
-                            <span className="font-hand text-sm text-[var(--accent-primary)] block">
+                            <span className="font-hand text-sm text-[var(--accent-primary)] block whitespace-nowrap">
                                 {lang === "EN" ? "student portal" : "छात्र पोर्टल"}
                             </span>
                         </div>
                     </div>
 
-                    <nav className="hidden md:flex items-center gap-1">
+                    {/* Center: Navigation Links */}
+                    <nav className="hidden md:flex items-center justify-center gap-1 justify-self-center">
                         {[
                             { id: "services-section", label: lang === "EN" ? "Services" : "सेवाएं" },
                             { id: "onboarding-section", label: lang === "EN" ? "How it works" : "प्रक्रिया" },
@@ -281,19 +283,20 @@ export default function Landing() {
                             <button
                                 key={item.id}
                                 onClick={() => scrollToSection(item.id)}
-                                className="organic-pill px-4 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)] bg-transparent"
+                                className="organic-pill px-4 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)] bg-transparent whitespace-nowrap"
                             >
                                 {item.label}
                             </button>
                         ))}
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    {/* Rightmost: Theme, Language, Student Login */}
+                    <div className="flex items-center gap-2 justify-self-end">
                         <ThemeToggle />
 
                         <button
                             onClick={toggleLanguage}
-                            className="organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] px-4 text-xs font-bold"
+                            className="organic-pill bg-[var(--bg-recessed)] text-[var(--text-primary)] px-4 text-xs font-bold shrink-0"
                             aria-label="Toggle Language"
                         >
                             <Globe size={18} className="text-[var(--accent-primary)]" />
@@ -303,7 +306,7 @@ export default function Landing() {
                         {isLoggedIn ? (
                             <button
                                 onClick={() => navigate("/dashboard")}
-                                className="hidden sm:inline-flex organic-btn-primary text-sm"
+                                className="hidden sm:inline-flex organic-btn-primary text-sm whitespace-nowrap shrink-0"
                             >
                                 <User size={18} />
                                 <span>{lang === "EN" ? "Dashboard" : "डैशबोर्ड"}</span>
@@ -311,7 +314,7 @@ export default function Landing() {
                         ) : (
                             <button
                                 onClick={triggerSignIn}
-                                className="hidden sm:inline-flex organic-btn-primary text-sm"
+                                className="hidden sm:inline-flex organic-btn-primary text-sm whitespace-nowrap shrink-0"
                             >
                                 <span>{lang === "EN" ? "Student Login" : "लॉगिन करें"}</span>
                                 <ArrowRight size={18} />
@@ -320,7 +323,7 @@ export default function Landing() {
 
                         <button
                             onClick={() => setShowMobileMenu(!showMobileMenu)}
-                            className="md:hidden w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer"
+                            className="md:hidden w-12 h-12 rounded-full bg-[var(--bg-recessed)] text-[var(--text-primary)] flex items-center justify-center border-0 cursor-pointer shrink-0"
                             aria-label="Menu"
                         >
                             {showMobileMenu ? <X size={20} /> : <Menu size={20} />}
