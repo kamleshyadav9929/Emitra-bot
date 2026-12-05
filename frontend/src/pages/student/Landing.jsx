@@ -11,8 +11,10 @@ import {
 } from "lucide-react"
 import { useLanguage } from "../../context/LanguageContext"
 import { useAuth } from "../../context/AuthContext"
+import { useTheme } from "../../context/ThemeContext"
 import * as api from "../../api"
 import Logo from "../../components/common/Logo"
+import GradientASCII from "../../components/common/GradientASCII"
 import { DairyCard, StackedHeroCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
 
 const formatTelegramMessage = (text) => {
@@ -36,6 +38,7 @@ export default function Landing() {
     const [showScrollTop, setShowScrollTop] = useState(false)
     const { lang, toggleLanguage } = useLanguage()
     const { user, isLoggedIn, logout } = useAuth()
+    const { isDark } = useTheme()
 
     const [services, setServices] = useState({})
     const [exams, setExams] = useState([])
@@ -353,8 +356,20 @@ export default function Landing() {
             </header>
 
             {/* ── HERO SECTION ── */}
-            <section className="min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-12 text-center">
-                <div className="max-w-4xl mx-auto flex flex-col items-center space-y-6 animate-organic-in">
+            <section className="relative min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-12 text-center overflow-hidden">
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                    <GradientASCII
+                        colors={isDark ? ['#064E3B', '#15803D', '#34D399', '#A7F3D0'] : ['#15803D', '#22C55E', '#DCFCE7', '#86EFAC']}
+                        shape="horizon"
+                        characters=" =+xX0S8#@"
+                        cellSize={18}
+                        density={0.8}
+                        lightMode={!isDark}
+                        gradientOpacity={isDark ? 0.65 : 0.35}
+                        glyphOpacity={isDark ? 0.75 : 0.45}
+                    />
+                </div>
+                <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center space-y-6 animate-organic-in">
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
                         {lang === "EN"
                             ? "Skip the kiosk queue. File every exam & govt form online."
