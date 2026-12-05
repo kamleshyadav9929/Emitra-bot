@@ -353,8 +353,8 @@ export default function Landing() {
             </header>
 
             {/* ── HERO SECTION ── */}
-            <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-14 text-center">
-                <div className="flex flex-col items-center space-y-6 animate-organic-in">
+            <section className="min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-12 text-center">
+                <div className="max-w-4xl mx-auto flex flex-col items-center space-y-6 animate-organic-in">
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
                         {lang === "EN"
                             ? "Skip the kiosk queue. File every exam & govt form online."
