@@ -442,13 +442,14 @@ export default function Landing() {
                 <div className="absolute inset-0 z-0 pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
                     <Grainient
                         colors={isDark
-                            ? ['#0A110E', '#121E18', '#064E3B', '#15803D', '#34D399']
-                            : ['#F6F7F2', '#DCFCE7', '#86EFAC', '#22C55E', '#15803D']}
-                        angle={55}
-                        flow={0.8}
+                            ? ['#064E3B', '#15803D', '#34D399', '#121E18']
+                            : ['#DCFCE7', '#86EFAC', '#22C55E', '#A7F3D0']}
+                        angle={0}
+                        bands={2}
+                        flow={0.9}
                         silk={0.35}
                         grainAmount={0.07}
-                        lightMode={!isDark}
+                        lightMode={false}
                     />
                 </div>
                 <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
