@@ -787,9 +787,9 @@ export default function Landing() {
             </section>
 
             {/* ── LIVE ANNOUNCEMENTS & DEADLINES ── */}
-            <section id="updates-section" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-7 space-y-5">
+            <section id="updates-section" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                    <div className="flex flex-col space-y-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
@@ -833,11 +833,11 @@ export default function Landing() {
                             </div>
                         </div>
 
-                        <div className="space-y-4">
+                        <div className="space-y-4 flex-1 flex flex-col">
                             {loading ? (
                                 <AnnouncementSkeleton count={2} />
                             ) : filteredAnnouncements.length === 0 ? (
-                                <DairyCard className="text-center py-10 space-y-1.5">
+                                <DairyCard className="text-center py-10 space-y-1.5 flex-1 flex flex-col items-center justify-center">
                                     <Bell size={28} className="mx-auto text-[var(--text-muted)]" />
                                     <p className="font-display font-bold text-base">
                                         {lang === "EN" ? "No announcements right now" : "अभी कोई सूचना नहीं है"}
@@ -870,8 +870,8 @@ export default function Landing() {
                         </div>
                     </div>
 
-                    <div className="lg:col-span-5 space-y-5">
-                        <DairyCard className="space-y-4">
+                    <div className="flex flex-col">
+                        <DairyCard className="flex-1 flex flex-col justify-between gap-5">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-extrabold font-display flex items-center gap-2">
                                     <Calendar size={20} className="text-[var(--accent-primary)]" />
@@ -881,11 +881,13 @@ export default function Landing() {
                             </div>
 
                             {upcomingDeadlines.length === 0 ? (
-                                <p className="text-sm text-[var(--text-muted)] py-4">
-                                    {lang === "EN" ? "No active deadlines right now." : "अभी कोई सक्रिय अंतिम तिथि नहीं है।"}
-                                </p>
+                                <div className="flex-1 flex items-center justify-center py-8">
+                                    <p className="text-sm text-[var(--text-muted)]">
+                                        {lang === "EN" ? "No active deadlines right now." : "अभी कोई सक्रिय अंतिम तिथि नहीं है।"}
+                                    </p>
+                                </div>
                             ) : (
-                                <div className="space-y-3">
+                                <div className="space-y-3 flex-1">
                                     {upcomingDeadlines.map(ex => (
                                         <div key={ex.id} className="p-4 rounded-[18px] bg-[var(--bg-recessed)] flex items-center justify-between gap-3">
                                             <div className="min-w-0">
