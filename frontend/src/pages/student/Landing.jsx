@@ -613,7 +613,7 @@ export default function Landing() {
             </section>
 
             {/* ── SERVICES CATALOG ── */}
-            <section id="services-section" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+            <section id="services-section" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
@@ -715,7 +715,8 @@ export default function Landing() {
                 </div>
 
                 {loading ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <ServiceCardSkeleton />
                         <ServiceCardSkeleton />
                         <ServiceCardSkeleton />
                         <ServiceCardSkeleton />
@@ -749,7 +750,7 @@ export default function Landing() {
                                         <OrganicBadge tone="soft">{list.length}</OrganicBadge>
                                     </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                         {list.map((svc, idx) => (
                                             <DairyCard key={svc.id || idx} className="flex flex-col justify-between gap-5">
                                                 <div className="space-y-2.5">
