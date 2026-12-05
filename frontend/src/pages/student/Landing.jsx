@@ -19,6 +19,7 @@ import HoloCard from "../../components/common/HoloCard"
 import TextLoop from "../../components/common/TextLoop"
 import Grainient from "../../components/common/Grainient"
 import ReflectiveCard from "../../components/common/ReflectiveCard"
+import PixelBlast from "../../components/common/PixelBlast"
 import { DairyCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
 
 const formatTelegramMessage = (text) => {
@@ -641,7 +642,26 @@ export default function Landing() {
             </section>
 
             {/* ── SERVICES CATALOG ── */}
-            <section id="services-section" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-6">
+            <section id="services-section" className="relative w-full py-14 overflow-hidden">
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                    <PixelBlast
+                        variant="square"
+                        pixelSize={3}
+                        color={isDark ? "#15803D" : "#86EFAC"}
+                        accentColor={isDark ? "#34D399" : "#15803D"}
+                        patternScale={2}
+                        patternDensity={0.85}
+                        softness={0.6}
+                        glow={0.35}
+                        twinkle={0.25}
+                        drift={0.2}
+                        hoverEffect="reveal"
+                        enableRipples
+                        edgeFade={0.25}
+                        lightMode={!isDark}
+                    />
+                </div>
+                <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
@@ -812,6 +832,7 @@ export default function Landing() {
                         })}
                     </div>
                 )}
+                </div>
             </section>
 
             {/* ── LIVE ANNOUNCEMENTS & DEADLINES ── */}
