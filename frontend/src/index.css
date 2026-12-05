@@ -156,162 +156,163 @@ body {
 }
 
 /* ── DESIGN.md Component Patterns ── */
+@layer components {
+  /* A. Borderless Card (DairyCard) */
+  .organic-card {
+    background: var(--bg-surface);
+    border: none;
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
 
-/* A. Borderless Card (DairyCard) */
-.organic-card {
-  background: var(--bg-surface);
-  border: none;
-  border-radius: 24px;
-  box-shadow: var(--shadow-card);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
-}
+  .organic-card-interactive {
+    background: var(--bg-surface);
+    border: none;
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+    cursor: pointer;
+  }
 
-.organic-card-interactive {
-  background: var(--bg-surface);
-  border: none;
-  border-radius: 24px;
-  box-shadow: var(--shadow-card);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
-  cursor: pointer;
-}
+  .organic-card-interactive:hover {
+    transform: translateY(-2px);
+  }
 
-.organic-card-interactive:hover {
-  transform: translateY(-2px);
-}
+  .organic-card-interactive:active {
+    transform: scale(0.99);
+  }
 
-.organic-card-interactive:active {
-  transform: scale(0.99);
-}
+  /* B. Stacked Hero Card (StackedHeroCard) */
+  .stacked-hero-card {
+    position: relative;
+    background: var(--accent-primary);
+    color: var(--accent-cta-text);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: var(--shadow-hero);
+    border: none;
+    isolation: isolate;
+  }
 
-/* B. Stacked Hero Card (StackedHeroCard) */
-.stacked-hero-card {
-  position: relative;
-  background: var(--accent-primary);
-  color: var(--accent-cta-text);
-  border-radius: 28px;
-  padding: 22px;
-  box-shadow: var(--shadow-hero);
-  border: none;
-  isolation: isolate;
-}
+  .stacked-hero-card::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 18px;
+    right: 18px;
+    bottom: 8px;
+    background: var(--accent-primary);
+    opacity: 0.28;
+    border-radius: 28px;
+    z-index: -1;
+    pointer-events: none;
+  }
 
-.stacked-hero-card::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  left: 18px;
-  right: 18px;
-  bottom: 8px;
-  background: var(--accent-primary);
-  opacity: 0.28;
-  border-radius: 28px;
-  z-index: -1;
-  pointer-events: none;
-}
+  /* C. Borderless Inputs */
+  .organic-input {
+    border: none;
+    outline: none;
+    background: var(--bg-recessed);
+    color: var(--text-primary);
+    border-radius: 18px;
+    padding: 14px 18px;
+    min-height: 48px;
+    font-family: var(--font-display);
+    transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
 
-/* C. Borderless Inputs */
-.organic-input {
-  border: none;
-  outline: none;
-  background: var(--bg-recessed);
-  color: var(--text-primary);
-  border-radius: 18px;
-  padding: 14px 18px;
-  min-height: 48px;
-  font-family: var(--font-display);
-  transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
-}
+  .organic-input::placeholder {
+    color: var(--text-muted);
+  }
 
-.organic-input::placeholder {
-  color: var(--text-muted);
-}
+  .organic-input:focus {
+    box-shadow: var(--ring-focus);
+  }
 
-.organic-input:focus {
-  box-shadow: var(--ring-focus);
-}
+  /* D. Buttons & Pills */
+  .organic-btn-primary {
+    background: var(--accent-primary);
+    color: var(--accent-cta-text);
+    min-height: 50px;
+    border-radius: 18px;
+    border: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 22px;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
 
-/* D. Buttons & Pills */
-.organic-btn-primary {
-  background: var(--accent-primary);
-  color: var(--accent-cta-text);
-  min-height: 50px;
-  border-radius: 18px;
-  border: none;
-  font-family: var(--font-display);
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 22px;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
-}
+  .organic-btn-primary:hover:not(:disabled) {
+    opacity: 0.94;
+    transform: translateY(-1px);
+  }
 
-.organic-btn-primary:hover:not(:disabled) {
-  opacity: 0.94;
-  transform: translateY(-1px);
-}
+  .organic-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 
-.organic-btn-primary:active:not(:disabled) {
-  transform: scale(0.98);
-}
+  .organic-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-.organic-btn-primary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
+  .organic-btn-secondary {
+    background: var(--bg-recessed);
+    color: var(--accent-primary);
+    min-height: 48px;
+    border-radius: 18px;
+    border: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
 
-.organic-btn-secondary {
-  background: var(--bg-recessed);
-  color: var(--accent-primary);
-  min-height: 48px;
-  border-radius: 18px;
-  border: none;
-  font-family: var(--font-display);
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 18px;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
-}
+  .organic-btn-secondary:hover:not(:disabled) {
+    opacity: 0.9;
+  }
 
-.organic-btn-secondary:hover:not(:disabled) {
-  opacity: 0.9;
-}
+  .organic-btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 
-.organic-btn-secondary:active:not(:disabled) {
-  transform: scale(0.98);
-}
+  .organic-pill {
+    border-radius: 9999px;
+    border: none;
+    min-height: 48px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
+  }
 
-.organic-pill {
-  border-radius: 9999px;
-  border: none;
-  min-height: 48px;
-  padding: 0 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
-}
+  .organic-pill:active {
+    transform: scale(0.97);
+  }
 
-.organic-pill:active {
-  transform: scale(0.97);
-}
-
-/* E. Floating Pill Navigation Dock */
-.floating-dock {
-  border-radius: 32px;
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-dock);
-  border: none;
+  /* E. Floating Pill Navigation Dock */
+  .floating-dock {
+    border-radius: 32px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-dock);
+    border: none;
+  }
 }
 
 /* ── Motion & Skeletons ── */

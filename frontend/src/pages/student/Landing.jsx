@@ -233,27 +233,6 @@ export default function Landing() {
         }
     ]
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] px-4 sm:px-8 py-8 max-w-6xl mx-auto space-y-8">
-                <div className="h-16 rounded-[32px] skeleton-shimmer" />
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="lg:col-span-7 space-y-4 py-6">
-                        <div className="h-8 w-44 rounded-full skeleton-shimmer" />
-                        <div className="h-16 w-full rounded-[24px] skeleton-shimmer" />
-                        <div className="h-24 w-5/6 rounded-[24px] skeleton-shimmer" />
-                    </div>
-                    <div className="lg:col-span-5 h-72 rounded-[28px] skeleton-shimmer" />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <ServiceCardSkeleton />
-                    <ServiceCardSkeleton />
-                    <ServiceCardSkeleton />
-                </div>
-            </div>
-        )
-    }
-
     return (
         <div ref={pageRef} className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-clip relative pb-12">
             {/* ── TOP NAVBAR ── */}
@@ -610,7 +589,13 @@ export default function Landing() {
                     ))}
                 </div>
 
-                {!hasMatchingServices ? (
+                {loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <ServiceCardSkeleton />
+                        <ServiceCardSkeleton />
+                        <ServiceCardSkeleton />
+                    </div>
+                ) : !hasMatchingServices ? (
                     <DairyCard className="text-center py-12 space-y-2">
                         <Files size={32} className="mx-auto text-[var(--text-muted)]" />
                         <p className="font-display font-bold text-lg">
@@ -723,8 +708,18 @@ export default function Landing() {
                         </div>
 
                         <div className="space-y-4">
-                            {filteredAnnouncements.length === 0 ? (
+                            {loading ? (
                                 <AnnouncementSkeleton count={2} />
+                            ) : filteredAnnouncements.length === 0 ? (
+                                <DairyCard className="text-center py-10 space-y-1.5">
+                                    <Bell size={28} className="mx-auto text-[var(--text-muted)]" />
+                                    <p className="font-display font-bold text-base">
+                                        {lang === "EN" ? "No announcements right now" : "अभी कोई सूचना नहीं है"}
+                                    </p>
+                                    <p className="text-xs text-[var(--text-muted)]">
+                                        {lang === "EN" ? "Check back later or clear your filter." : "बाद में जांचें या फ़िल्टर साफ़ करें।"}
+                                    </p>
+                                </DairyCard>
                             ) : (
                                 filteredAnnouncements.slice(0, 6).map((ann, idx) => (
                                     <DairyCard key={ann.id || idx} className="space-y-2.5">
