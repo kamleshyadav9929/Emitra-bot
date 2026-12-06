@@ -471,7 +471,7 @@ export default function Landing() {
             </section>
 
             {/* ── TEXT LOOP RIBBON ── */}
-            <section className="w-full overflow-hidden py-2">
+            <section className="w-full max-w-5xl mx-auto px-4 sm:px-6 overflow-hidden py-2">
                 <TextLoop
                     text={lang === "EN" ? "Krishna Emitra ✦ Exam Forms ✦ Instant Alerts ✦ Digital Seva" : "कृष्णा ई-मित्र ✦ परीक्षा फॉर्म ✦ त्वरित अलर्ट ✦ डिजिटल सेवा"}
                     shape="wave"
