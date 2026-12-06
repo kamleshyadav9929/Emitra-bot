@@ -536,11 +536,11 @@ export default function Landing() {
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
-                        metalness={1}
-                        roughness={0.3}
-                        blurStrength={6}
-                        shine={1}
-                        glare={0.5}
+                        metalness={0.55}
+                        roughness={0.62}
+                        blurStrength={10}
+                        shine={0.32}
+                        glare={0.18}
                         width="100%"
                         height="auto"
                         radius={24}
@@ -576,11 +576,11 @@ export default function Landing() {
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
-                        metalness={1}
-                        roughness={0.3}
-                        blurStrength={6}
-                        shine={1}
-                        glare={0.5}
+                        metalness={0.55}
+                        roughness={0.62}
+                        blurStrength={10}
+                        shine={0.32}
+                        glare={0.18}
                         width="100%"
                         height="auto"
                         radius={24}
@@ -616,11 +616,11 @@ export default function Landing() {
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
-                        metalness={1}
-                        roughness={0.3}
-                        blurStrength={6}
-                        shine={1}
-                        glare={0.5}
+                        metalness={0.55}
+                        roughness={0.62}
+                        blurStrength={10}
+                        shine={0.32}
+                        glare={0.18}
                         width="100%"
                         height="auto"
                         radius={24}
