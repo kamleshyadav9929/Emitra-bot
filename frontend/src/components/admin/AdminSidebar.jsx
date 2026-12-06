@@ -49,17 +49,7 @@ export function AdminSidebar({ isOpen, onClose }) {
       >
         <DairyCard className="flex flex-col h-full p-4 gap-4">
           <div className="px-2 py-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
-              <Logo className="w-10 h-10 rounded-full shrink-0" />
-              <div>
-                <h1 className="text-base font-extrabold tracking-tight text-[var(--text-primary)] font-display">
-                  Krishna Emitra
-                </h1>
-                <p className="font-hand text-base text-[var(--accent-primary)]">
-                  Bot Administration
-                </p>
-              </div>
-            </div>
+            <Logo className="w-10 h-10 rounded-full shrink-0" />
             <div className="flex items-center gap-1">
               <div className="hidden lg:block">
                 <ThemeToggle />
