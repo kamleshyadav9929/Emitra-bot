@@ -736,10 +736,10 @@ export default function Landing() {
                 </div>
 
                 {/* Pill Category Filters */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1">
                     <button
                         onClick={() => setServiceCatFilter("ALL")}
-                        className={`organic-pill text-sm ${
+                        className={`organic-pill text-sm shrink-0 whitespace-nowrap ${
                             serviceCatFilter === "ALL"
                                 ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
                                 : "bg-[var(--bg-recessed)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -751,7 +751,7 @@ export default function Landing() {
                         <button
                             key={catKey}
                             onClick={() => setServiceCatFilter(catKey)}
-                            className={`organic-pill text-sm ${
+                            className={`organic-pill text-sm shrink-0 whitespace-nowrap ${
                                 serviceCatFilter === catKey
                                     ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
                                     : "bg-[var(--bg-recessed)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
