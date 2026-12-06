@@ -716,7 +716,7 @@ const ReflectiveCard = ({
     const applyResize = () => {
       size.width = body.offsetWidth;
       size.height = body.offsetHeight;
-      size.scale = Math.min(window.devicePixelRatio || 1, 2);
+      size.scale = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.round(size.width * size.scale));
       const h = Math.max(1, Math.round(size.height * size.scale));
       if (canvas.width !== w || canvas.height !== h) {

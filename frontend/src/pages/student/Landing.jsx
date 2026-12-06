@@ -131,7 +131,9 @@ export default function Landing() {
 
     useEffect(() => {
         const sectionIds = ["hero-section", "onboarding-section", "services-section", "updates-section", "faq-section"]
-        const handleScroll = () => {
+        let rafId = null
+        const updateOnScroll = () => {
+            rafId = null
             const y = window.scrollY
             setShowScrollTop(y > 400)
             setIsCondensed(y > 48)
@@ -146,9 +148,16 @@ export default function Landing() {
             }
             setActiveSection(current)
         }
-        handleScroll()
+        const handleScroll = () => {
+            if (rafId !== null) return
+            rafId = window.requestAnimationFrame(updateOnScroll)
+        }
+        updateOnScroll()
         window.addEventListener("scroll", handleScroll, { passive: true })
-        return () => window.removeEventListener("scroll", handleScroll)
+        return () => {
+            window.removeEventListener("scroll", handleScroll)
+            if (rafId !== null) window.cancelAnimationFrame(rafId)
+        }
     }, [])
 
     const pageRef = useRef(null)
@@ -275,7 +284,7 @@ export default function Landing() {
             }`}>
                 <header className={`mx-auto bg-transparent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isCondensed
-                        ? "max-w-5xl rounded-full backdrop-blur-md border border-[var(--text-primary)]/12 shadow-[var(--shadow-dock)] px-4 sm:px-5 h-[62px]"
+                        ? "max-w-5xl rounded-full backdrop-blur-sm border border-[var(--text-primary)]/12 shadow-[var(--shadow-dock)] px-4 sm:px-5 h-[62px]"
                         : "w-full rounded-none shadow-none px-4 sm:px-6 lg:px-8 h-[72px]"
                 }`}>
                     <div className="h-full w-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -424,6 +433,7 @@ export default function Landing() {
                         characters=" =+xX0S8#@"
                         cellSize={18}
                         density={0.8}
+                        dpr={1.25}
                         lightMode={!isDark}
                         gradientOpacity={isDark ? 0.65 : 0.35}
                         glyphOpacity={isDark ? 0.75 : 0.45}
@@ -496,7 +506,7 @@ export default function Landing() {
 
             {/* ── 3-STEP ONBOARDING FLOW ── */}
             <section id="onboarding-section" className="relative w-full py-16 overflow-hidden">
-                <div className="absolute inset-0 z-0 pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)]">
+                <div className="absolute inset-0 z-0 pointer-events-none">
                     <Grainient
                         colors={isDark
                             ? ['#064E3B', '#15803D', '#34D399', '#121E18']
@@ -506,8 +516,11 @@ export default function Landing() {
                         flow={0.9}
                         silk={0.35}
                         grainAmount={0.07}
+                        dpr={1}
                         lightMode={false}
                     />
+                    <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[var(--bg-canvas)] to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-canvas)] to-transparent" />
                 </div>
                 <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
                     <div className="space-y-2 mb-6">
@@ -642,8 +655,8 @@ export default function Landing() {
             </section>
 
             {/* ── SERVICES CATALOG ── */}
-            <section id="services-section" className="relative w-full py-14 overflow-hidden">
-                <div className="absolute inset-0 z-0 pointer-events-none">
+            <section id="services-section" className="relative w-full py-14 overflow-x-clip">
+                <div className="sticky top-0 h-[100dvh] -mb-[100dvh] z-0 pointer-events-none overflow-hidden">
                     <PixelBlast
                         variant="square"
                         pixelSize={3}
@@ -658,6 +671,7 @@ export default function Landing() {
                         hoverEffect="reveal"
                         enableRipples
                         edgeFade={0.25}
+                        dpr={1}
                         lightMode={!isDark}
                     />
                 </div>
