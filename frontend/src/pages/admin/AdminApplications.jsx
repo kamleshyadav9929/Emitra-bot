@@ -80,12 +80,12 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="w-full max-w-xl bg-[var(--color-surface-lowest)] shadow-2xl rounded-3xl overflow-hidden flex flex-col h-[80vh] sm:h-[85vh] min-h-0">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 bg-[var(--color-surface-low)] border-b border-gray-100 shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 bg-[var(--color-surface-low)] border-b border-[var(--bg-recessed)] shrink-0">
           <div>
             <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase">Form Application Details</p>
-            <h2 className="text-[16px] font-bold text-[#0A1A40] mt-1 font-display">#EM-{app.id} — {app.exam_name}</h2>
+            <h2 className="text-[16px] font-bold text-[var(--text-primary)] mt-1 font-display">#EM-{app.id} — {app.exam_name}</h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-900 transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full border-none cursor-pointer">
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full border-none cursor-pointer">
             <X size={16} />
           </button>
         </div>
@@ -94,32 +94,32 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
         <div className="p-6 space-y-6 flex-1 min-h-0 overflow-y-auto pr-4 sm:pr-6">
           {/* Student Profile */}
           <div className="space-y-3">
-            <h4 className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-1.5">Student Profile</h4>
+            <h4 className="text-[11.5px] font-bold text-[var(--text-muted)] uppercase tracking-widest border-b border-[var(--bg-recessed)] pb-1.5">Student Profile</h4>
             <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-[12.5px]">
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Full Name</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Full Name</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.student_name}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Phone Number</span>
-                <a href={`tel:${app.phone_number}`} className="text-[#0071e3] font-semibold mt-0.5 flex items-center gap-1 hover:underline">
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Phone Number</span>
+                <a href={`tel:${app.phone_number}`} className="text-[var(--info)] font-semibold mt-0.5 flex items-center gap-1 hover:underline">
                   <Phone size={11} /> {app.phone_number}
                 </a>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Email</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Email</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.email || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Date of Birth</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Date of Birth</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.dob || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Gender</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Gender</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.gender || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Category</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Category</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.category || "-"}</span>
               </div>
             </div>
@@ -127,22 +127,22 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
 
           {/* Academic Info */}
           <div className="space-y-3">
-            <h4 className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-1.5">Academic Record</h4>
+            <h4 className="text-[11.5px] font-bold text-[var(--text-muted)] uppercase tracking-widest border-b border-[var(--bg-recessed)] pb-1.5">Academic Record</h4>
             <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-[12.5px]">
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Qualification</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Qualification</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.academic_qualification || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Board / University</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Board / University</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.board || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Passing Year</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Passing Year</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.passingYear || "-"}</span>
               </div>
               <div>
-                <span className="text-gray-400 text-[10px] uppercase font-bold block">Marks / CGPA</span>
+                <span className="text-[var(--text-muted)] text-[10px] uppercase font-bold block">Marks / CGPA</span>
                 <span className="text-[#1d1d1f] font-semibold mt-0.5 block">{app.marks || "-"}</span>
               </div>
             </div>
@@ -150,31 +150,31 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
 
           {/* Documents Section */}
           <div className="space-y-3">
-            <h4 className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-1.5">Student Documents</h4>
+            <h4 className="text-[11.5px] font-bold text-[var(--text-muted)] uppercase tracking-widest border-b border-[var(--bg-recessed)] pb-1.5">Student Documents</h4>
             
             {app.doc_submission_method === "whatsapp" ? (
-              <div className="p-4 bg-amber-50 border border-amber-100 rounded-xl text-amber-800 text-[12px] font-semibold">
+              <div className="p-4 bg-[var(--accent-warm-soft)] border border-[var(--accent-warm)]/20 rounded-xl text-[var(--accent-warm)] text-[12px] font-semibold">
                 💬 Documents Delivery: Student has chosen to share required files directly on WhatsApp with operator.
               </div>
             ) : !app.documents || app.documents.length === 0 ? (
-              <p className="text-[12.5px] text-gray-500 font-medium">No files uploaded online.</p>
+              <p className="text-[12.5px] text-[var(--text-muted)] font-medium">No files uploaded online.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {app.documents.map((doc) => (
-                  <div key={doc.id} className="bg-[var(--color-surface-low)] border border-gray-200/55 p-3 rounded-2xl flex items-center justify-between hover:bg-gray-100/50 transition-colors">
+                  <div key={doc.id} className="bg-[var(--color-surface-low)] border border-[var(--bg-recessed)]/55 p-3 rounded-2xl flex items-center justify-between hover:bg-[var(--bg-recessed)]/50 transition-colors">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 bg-blue-50 text-[#0071e3] flex items-center justify-center rounded-[10px]">
+                      <div className="w-8 h-8 bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center rounded-[10px]">
                         {(doc.file_type?.toLowerCase().includes("photo") || doc.file_type?.toLowerCase().includes("signature") || doc.file_type?.toLowerCase().includes("image") || doc.file_type?.toLowerCase().includes("pic")) ? <ImageIcon size={14} /> : <FileText size={14} />}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[12.5px] font-bold text-gray-900 truncate max-w-[120px]">{doc.file_name}</p>
-                        <p className="text-[10px] text-gray-400 uppercase font-black tracking-wider">{doc.file_type}</p>
+                        <p className="text-[12.5px] font-bold text-[var(--text-primary)] truncate max-w-[120px]">{doc.file_name}</p>
+                        <p className="text-[10px] text-[var(--text-muted)] uppercase font-black tracking-wider">{doc.file_type}</p>
                       </div>
                     </div>
                     <button
                       onClick={() => handleDownload(doc.file_path)}
                       disabled={downloadingFile === doc.file_path}
-                      className="w-8 h-8 bg-white border border-gray-200 text-[#0071e3] flex items-center justify-center hover:bg-blue-50 transition-all rounded-full shadow-sm disabled:opacity-40"
+                      className="w-8 h-8 bg-[var(--bg-surface)] border border-[var(--bg-recessed)] text-[var(--info)] flex items-center justify-center hover:bg-[var(--info-soft)] transition-all rounded-full shadow-sm disabled:opacity-40"
                     >
                       {downloadingFile === doc.file_path 
                         ? <div className="w-3.5 h-3.5 border-2 border-[#0071e3] border-t-transparent rounded-full animate-spin" />
@@ -187,13 +187,13 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
           </div>
 
           {/* Action Form */}
-          <div className="space-y-4 border-t border-gray-100 pt-4">
+          <div className="space-y-4 border-t border-[var(--bg-recessed)] pt-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Application Status</label>
+                <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Application Status</label>
                 <select
                   value={status} onChange={e => setStatus(e.target.value)}
-                  className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 bg-white rounded-xl focus:border-[#164FA8] outline-none"
+                  className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] bg-[var(--bg-surface)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 >
                   <option value="pending">Pending Review</option>
                   <option value="processing">In Progress / Processing</option>
@@ -203,11 +203,11 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
               </div>
 
               <div>
-                <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Remarks / Remarks for Student</label>
+                <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Remarks / Remarks for Student</label>
                 <input
                   type="text" value={remarks} onChange={e => setRemarks(e.target.value)}
                   placeholder="e.g. Filled. Receipt uploaded."
-                  className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                  className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 />
               </div>
             </div>
@@ -215,8 +215,8 @@ function ApplicationDetailsModal({ appId, onClose, onStatusUpdated, toastMsgSett
         </div>
 
         {/* Footer */}
-        <div className="px-6 pb-6 pt-3 flex gap-3 shrink-0 border-t border-gray-100 bg-gray-50/50">
-          <button onClick={onClose} className="flex-1 py-3 bg-[var(--color-surface-bright)] text-[13px] font-semibold text-gray-600 hover:bg-gray-100 transition-all rounded-xl border border-gray-200 cursor-pointer">Close</button>
+        <div className="px-6 pb-6 pt-3 flex gap-3 shrink-0 border-t border-[var(--bg-recessed)] bg-[var(--bg-recessed)]/50">
+          <button onClick={onClose} className="flex-1 py-3 bg-[var(--color-surface-bright)] text-[13px] font-semibold text-[var(--text-muted)] hover:bg-[var(--bg-recessed)] transition-all rounded-xl border border-[var(--bg-recessed)] cursor-pointer">Close</button>
           <button
             onClick={handleUpdate}
             disabled={updating}
@@ -291,12 +291,12 @@ export default function AdminApplications() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
           <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">Student Desk</p>
-          <h1 className="text-3xl font-black text-[#0A1A40] tracking-tight leading-tight font-display">Exam Applications</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed font-medium">Process direct exam form filing requests, view uploaded documents and update processing status.</p>
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">Exam Applications</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed font-medium">Process direct exam form filing requests, view uploaded documents and update processing status.</p>
         </div>
         <button
           onClick={fetchApps}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-lowest)] text-[13px] font-bold text-gray-700 hover:text-[var(--color-primary)] transition-all rounded-[14px] shadow-ambient hover:shadow-lg"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-lowest)] text-[13px] font-bold text-[var(--text-primary)] hover:text-[var(--color-primary)] transition-all rounded-[14px] shadow-ambient hover:shadow-lg"
         >
           <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -320,7 +320,7 @@ export default function AdminApplications() {
               className={`px-4.5 py-2 text-[12px] font-bold transition-all rounded-xl shadow-sm ${
                 filter === tab.key 
                   ? "bg-[var(--color-primary)] text-white" 
-                  : "bg-[var(--color-surface-lowest)] text-gray-500 hover:bg-gray-100"
+                  : "bg-[var(--color-surface-lowest)] text-[var(--text-muted)] hover:bg-[var(--bg-recessed)]"
               }`}
             >
               {tab.label}
@@ -329,8 +329,8 @@ export default function AdminApplications() {
         </div>
 
         {/* Search */}
-        <div className="relative w-full sm:w-64 border border-gray-200 focus-within:border-[#0071e3] rounded-xl overflow-hidden bg-white shadow-sm">
-          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <div className="relative w-full sm:w-64 border border-[var(--bg-recessed)] focus-within:border-[#0071e3] rounded-xl overflow-hidden bg-[var(--bg-surface)] shadow-sm">
+          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={searchQuery}
@@ -352,7 +352,7 @@ export default function AdminApplications() {
           </div>
         ) : filteredApps.length === 0 ? (
           <div className="py-20 text-center">
-            <p className="text-[13px] text-gray-500 font-medium">
+            <p className="text-[13px] text-[var(--text-muted)] font-medium">
               No exam form applications found matching status.
             </p>
           </div>
@@ -368,15 +368,15 @@ export default function AdminApplications() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[var(--bg-recessed)]">
                 {filteredApps.map((app) => (
                   <tr key={app.id} className="hover:bg-[var(--color-surface-bright)] transition-colors">
                     <td className="py-5 px-6">
-                      <p className="text-[14px] font-bold text-[#0A1A40]">{app.student_name}</p>
-                      <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">{app.phone_number}</p>
+                      <p className="text-[14px] font-bold text-[var(--text-primary)]">{app.student_name}</p>
+                      <p className="text-[11.5px] text-[var(--text-muted)] font-medium mt-0.5">{app.phone_number}</p>
                     </td>
                     <td className="py-5 px-6">
-                      <span className="text-[13px] font-semibold text-gray-800">{app.exam_name}</span>
+                      <span className="text-[13px] font-semibold text-[var(--text-primary)]">{app.exam_name}</span>
                     </td>
                     <td className="py-5 px-6 text-[12px]">
                       {app.doc_submission_method === "whatsapp" ? (
@@ -386,17 +386,17 @@ export default function AdminApplications() {
                       )}
                     </td>
                     <td className="py-5 px-6">
-                      <span className="text-[12px] text-gray-500 font-medium">{formatTime(app.submitted_at)}</span>
+                      <span className="text-[12px] text-[var(--text-muted)] font-medium">{formatTime(app.submitted_at)}</span>
                     </td>
                     <td className="py-5 px-6">
                       <span className={`inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${
                         app.status === "completed" 
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-100" 
+                          ? "bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/20" 
                           : app.status === "rejected"
-                            ? "bg-red-50 text-red-700 border border-red-100"
+                            ? "bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger)]/20"
                             : app.status === "processing"
-                              ? "bg-blue-50 text-blue-700 border border-blue-100"
-                              : "bg-amber-50 text-amber-700 border border-amber-100"
+                              ? "bg-[var(--info-soft)] text-[var(--info)] border border-[var(--info)]/20"
+                              : "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)] border border-[var(--accent-warm)]/20"
                       }`}>
                         {app.status === "completed" && <CheckCircle2 size={11} />}
                         {app.status === "rejected" && <XCircle size={11} />}
@@ -408,7 +408,7 @@ export default function AdminApplications() {
                       <div className="flex justify-end">
                         <button
                           onClick={() => setSelectedAppId(app.id)}
-                          className="px-4 py-2 border border-gray-200 hover:bg-[#f5f5f7] text-[12px] font-bold text-[#0A1A40] transition-all rounded-xl shadow-sm"
+                          className="px-4 py-2 border border-[var(--bg-recessed)] hover:bg-[#f5f5f7] text-[12px] font-bold text-[var(--text-primary)] transition-all rounded-xl shadow-sm"
                         >
                           View &amp; Process
                         </button>

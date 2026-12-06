@@ -166,9 +166,9 @@ export default function SendNotification() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">Broadcast</p>
-          <h1 className="text-3xl font-black text-[#0A1A40] tracking-tight leading-tight font-display">Send Notification</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed font-medium">Send instantly to your students.</p>
+          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--accent-primary)] mb-2">Broadcast</p>
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">Send Notification</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed font-medium">Send instantly to your students.</p>
         </div>
       </div>
 
@@ -188,18 +188,18 @@ export default function SendNotification() {
           <div className="space-y-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <Users size={16} className="text-[#164FA8]" />
-                <h2 className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">Target Audience</h2>
+                <Users size={16} className="text-[var(--accent-primary)]" />
+                <h2 className="text-[13px] font-bold text-[var(--text-primary)] tracking-wide uppercase">Target Audience</h2>
               </div>
 
               <div className="relative w-full max-w-md">
-                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder="Search to filter exams..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-gray-200 pl-10 pr-4 py-2.5 rounded-[14px] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#164FA8]/20 focus:border-[#164FA8] transition-all shadow-sm"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--bg-recessed)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] pl-10 pr-4 py-2.5 rounded-[14px] text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]/20 focus:border-[var(--accent-primary)] transition-all shadow-sm"
                 />
               </div>
 
@@ -208,8 +208,8 @@ export default function SendNotification() {
                   onClick={selectAll}
                   className={`px-5 py-2 text-[12px] font-bold transition-all rounded-[14px] shadow-ambient ${
                     selectedExams.includes("ALL")
-                      ? "bg-[var(--color-primary)] text-white"
-                      : "bg-[var(--color-surface-lowest)] text-gray-500 hover:bg-[var(--color-surface-low)] hover:text-gray-900"
+                      ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
+                      : "bg-[var(--bg-surface)] text-[var(--text-muted)] hover:bg-[var(--bg-recessed)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   All Students
@@ -223,8 +223,8 @@ export default function SendNotification() {
                       onClick={() => toggleExam(exam)}
                       className={`px-5 py-2 text-[12px] font-bold transition-all rounded-[14px] shadow-ambient ${
                         active
-                          ? "bg-[var(--color-primary)] text-white"
-                          : "bg-[var(--color-surface-lowest)] text-gray-500 hover:bg-[var(--color-surface-low)] hover:text-gray-900"
+                          ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)]"
+                          : "bg-[var(--bg-surface)] text-[var(--text-muted)] hover:bg-[var(--bg-recessed)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {exam}
@@ -232,24 +232,24 @@ export default function SendNotification() {
                   )
                 })}
                 {visibleExams.length === 0 && (
-                  <span className="text-[12px] text-gray-400 py-2 italic">No exams found matching "{searchQuery}"</span>
+                  <span className="text-[12px] text-[var(--text-muted)] py-2 italic">No exams found matching "{searchQuery}"</span>
                 )}
               </div>
 
               <div className={`flex items-start gap-3.5 px-5 py-4 rounded-[16px] shadow-ambient ${
                 linkedCount === 0
-                  ? "bg-red-50 text-red-700 border border-red-200"
-                  : "bg-[var(--color-primary-fixed)] text-[#164FA8]"
+                  ? "bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger)]/25"
+                  : "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
               }`}>
-                <div className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${linkedCount === 0 ? "bg-red-500 animate-pulse" : "bg-[#164FA8]"}`} />
+                <div className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${linkedCount === 0 ? "bg-[var(--danger)] animate-pulse" : "bg-[var(--accent-primary)]"}`} />
                 <div className="text-[13px] font-medium leading-relaxed">
                   {linkedCount === 0 ? (
                     <span>
-                      ⚠️ <span className="font-bold text-red-700 text-[14px]">0 out of {targetCount}</span> students have linked their Telegram. Please ask students to click the Telegram Assistant button on the landing page first.
+                      ⚠️ <span className="font-bold text-[var(--danger)] text-[14px]">0 out of {targetCount}</span> students have linked their Telegram. Please ask students to click the Telegram Assistant button on the landing page first.
                     </span>
                   ) : (
                     <span>
-                      📱 <span className="font-bold text-gray-900 text-[14px]">{linkedCount}</span> out of <span className="font-bold text-gray-900 text-[14px]">{targetCount}</span> students have linked Telegram and will receive this message.
+                      📱 <span className="font-bold text-[var(--text-primary)] text-[14px]">{linkedCount}</span> out of <span className="font-bold text-[var(--text-primary)] text-[14px]">{targetCount}</span> students have linked Telegram and will receive this message.
                     </span>
                   )}
                 </div>
@@ -266,14 +266,14 @@ export default function SendNotification() {
               {/* Audience Summary Banner */}
               <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 rounded-[16px] shadow-ambient text-[13px] font-medium ${
                 linkedCount === 0
-                  ? "bg-red-50 text-red-700 border border-red-150"
-                  : "bg-[var(--color-primary-fixed)] text-[#164FA8]"
+                  ? "bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger)]/25"
+                  : "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
               }`}>
                 <span className="flex items-center gap-2">
-                  <Users size={14} /> To: <span className="font-bold text-gray-900">{selectedExams.includes("ALL") ? "All Students" : selectedExams.join(", ") || "None"}</span>
+                  <Users size={14} /> To: <span className="font-bold text-[var(--text-primary)]">{selectedExams.includes("ALL") ? "All Students" : selectedExams.join(", ") || "None"}</span>
                 </span>
                 <span className={`font-bold px-3 py-1 rounded-full text-[11px] w-fit ${
-                  linkedCount === 0 ? "bg-red-200 text-red-800" : "bg-[#EBF1FA] text-[#164FA8]"
+                  linkedCount === 0 ? "bg-[var(--danger)]/20 text-[var(--danger)]" : "bg-[var(--bg-surface)] text-[var(--accent-primary)]"
                 }`}>
                   {linkedCount} of {targetCount} Active Recipients
                 </span>
@@ -282,24 +282,24 @@ export default function SendNotification() {
               {/* Message Input */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <MessageSquare size={16} className="text-[#164FA8]" />
-                  <h2 className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">Message</h2>
+                  <MessageSquare size={16} className="text-[var(--accent-primary)]" />
+                  <h2 className="text-[13px] font-bold text-[var(--text-primary)] tracking-wide uppercase">Message</h2>
                 </div>
                 <textarea
                   value={message}
                   onChange={e => { if (e.target.value.length <= CHAR_LIMIT) setMessage(e.target.value) }}
                   placeholder={"Important Update!\n\nAaj ka Mock Test raat 8 baje hoga.\n\n— Krishna Emitra Team"}
                   rows={6}
-                  className={`w-full bg-[var(--color-surface-lowest)] border-none px-5 py-4 text-[13px] text-gray-900 placeholder:text-gray-400 focus:outline-none resize-none shadow-ambient transition-all leading-relaxed rounded-[20px] ${
-                    message.length > CHAR_LIMIT * 0.9 ? "ring-2 ring-red-400/40" : "focus:ring-2 focus:ring-[var(--color-primary)]/10"
+                  className={`w-full bg-[var(--bg-surface)] border border-[var(--bg-recessed)] px-5 py-4 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none resize-none shadow-ambient transition-all leading-relaxed rounded-[20px] ${
+                    message.length > CHAR_LIMIT * 0.9 ? "ring-2 ring-[var(--danger)]/40" : "focus:ring-2 focus:ring-[var(--accent-primary)]/20"
                   }`}
                 />
                 <div className="flex justify-between items-center px-1">
-                  <span className={`text-[11px] font-semibold ${message.trim() || imagePreview ? "text-[#10B981]" : "text-gray-400"}`}>
+                  <span className={`text-[11px] font-semibold ${message.trim() || imagePreview ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"}`}>
                     {message.trim() || imagePreview ? "✓ Ready" : "Write a message or upload an image"}
                   </span>
                   <span className={`text-[11px] font-semibold ${
-                    message.length > CHAR_LIMIT * 0.9 ? "text-red-500" : "text-gray-400"
+                    message.length > CHAR_LIMIT * 0.9 ? "text-[var(--danger)]" : "text-[var(--text-muted)]"
                   }`}>
                     {message.length} / {CHAR_LIMIT}
                   </span>
@@ -308,42 +308,42 @@ export default function SendNotification() {
 
               {/* Image Upload Widget */}
               <div className="space-y-2">
-                <h2 className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">Attach Image</h2>
+                <h2 className="text-[13px] font-bold text-[var(--text-primary)] tracking-wide uppercase">Attach Image</h2>
                 {imagePreview ? (
-                  <div className="relative group w-full h-40 bg-[var(--color-surface-low)] rounded-[20px] overflow-hidden shadow-ambient flex items-center justify-center">
+                  <div className="relative group w-full h-40 bg-[var(--bg-recessed)] rounded-[20px] overflow-hidden shadow-ambient flex items-center justify-center">
                     <img src={imagePreview} alt="Upload preview" className="h-full object-contain" />
                     <button
                       type="button"
                       onClick={handleRemoveImage}
-                      className="absolute top-3 right-3 p-2 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition-all hover:scale-105"
+                      className="absolute top-3 right-3 p-2 bg-[var(--danger)] hover:opacity-90 text-white rounded-full shadow-lg transition-all hover:scale-105"
                       title="Remove Image"
                     >
                       <Trash2 size={16} />
                     </button>
                   </div>
                 ) : (
-                  <label className="border-2 border-dashed border-gray-200 hover:border-[var(--color-primary)]/40 bg-[var(--color-surface-lowest)] transition-all cursor-pointer flex flex-col items-center justify-center p-6 rounded-[20px] shadow-ambient group">
+                  <label className="border-2 border-dashed border-[var(--bg-recessed)] hover:border-[var(--accent-primary)]/40 bg-[var(--bg-surface)] transition-all cursor-pointer flex flex-col items-center justify-center p-6 rounded-[20px] shadow-ambient group">
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
-                    <div className="p-3 bg-[#EBF1FA] text-[#164FA8] rounded-[14px] group-hover:scale-110 transition-transform">
+                    <div className="p-3 bg-[var(--accent-soft)] text-[var(--accent-primary)] rounded-[14px] group-hover:scale-110 transition-transform">
                       <MessageSquare size={20} />
                     </div>
-                    <span className="text-[13px] font-bold text-gray-700 mt-3">Upload a photo</span>
-                    <span className="text-[11px] text-gray-400 font-medium mt-1">PNG, JPG, JPEG up to 10MB</span>
+                    <span className="text-[13px] font-bold text-[var(--text-primary)] mt-3">Upload a photo</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-medium mt-1">PNG, JPG, JPEG up to 10MB</span>
                   </label>
                 )}
               </div>
 
               {/* Error Alert */}
               {errorMsg && (
-                <div className="text-red-600 text-[12px] font-medium border border-red-200 bg-red-50 p-4 rounded-[16px]">
+                <div className="text-[var(--danger)] text-[12px] font-medium border border-[var(--danger)]/25 bg-[var(--danger-soft)] p-4 rounded-[16px]">
                   {errorMsg}
                 </div>
               )}
 
               {/* Polling progress bar */}
               {(status === "polling" || status === "sending") && jobProgress && (
-                <div className="bg-[var(--color-primary-fixed)] p-5 space-y-3 rounded-[20px] shadow-ambient">
-                  <div className="flex justify-between text-[12px] font-semibold text-[#164FA8]">
+                <div className="bg-[var(--accent-soft)] p-5 space-y-3 rounded-[20px] shadow-ambient">
+                  <div className="flex justify-between text-[12px] font-semibold text-[var(--accent-primary)]">
                     <span className="flex items-center gap-2">
                       <Loader2 size={14} className="animate-spin" /> Broadcasting...
                     </span>
@@ -351,13 +351,13 @@ export default function SendNotification() {
                       {jobProgress.sent || 0} / {jobProgress.total || targetCount}
                     </span>
                   </div>
-                  <div className="w-full bg-[var(--color-surface-lowest)] h-2 overflow-hidden rounded-full shadow-ambient">
+                  <div className="w-full bg-[var(--bg-surface)] h-2 overflow-hidden rounded-full shadow-ambient">
                     <div
-                      className="h-full bg-[#164FA8] transition-all duration-500 rounded-full"
+                      className="h-full bg-[var(--accent-primary)] transition-all duration-500 rounded-full"
                       style={{ width: `${jobProgress.total ? Math.round(((jobProgress.sent || 0) / jobProgress.total) * 100) : 5}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-gray-500 font-medium">
+                  <p className="text-[11px] text-[var(--text-muted)] font-medium">
                     {jobProgress.total ? Math.round(((jobProgress.sent || 0) / jobProgress.total) * 100) : 0}% complete · Please keep this page open.
                   </p>
                 </div>
@@ -370,12 +370,12 @@ export default function SendNotification() {
                 disabled={(!message.trim() && !imageFile) || linkedCount === 0 || status === "sending" || status === "polling"}
                 className={`w-full py-4 font-bold text-[14px] flex items-center justify-center gap-2 transition-all rounded-[16px] shadow-sm ${
                   (!message.trim() && !imageFile) || linkedCount === 0
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
+                    ? "bg-[var(--bg-recessed)] text-[var(--text-muted)] cursor-not-allowed opacity-60"
                     : status === "success"
-                      ? "bg-[#10B981] text-white shadow-md"
+                      ? "bg-[var(--accent-secondary)] text-[var(--accent-cta-text)] shadow-md"
                       : status === "sending" || status === "polling"
-                        ? "bg-[#164FA8] text-white cursor-wait opacity-80"
-                        : "bg-[#4162EE] text-white hover:bg-[#3451D4] hover:shadow-lg hover:-translate-y-0.5"
+                        ? "bg-[var(--accent-primary)] text-[var(--accent-cta-text)] cursor-wait opacity-80"
+                        : "bg-[var(--accent-primary)] text-[var(--accent-cta-text)] hover:opacity-95 hover:shadow-lg hover:-translate-y-0.5"
                 }`}
               >
                 {(status === "sending" || status === "polling") && <><Loader2 size={18} className="animate-spin" /> Broadcasting...</>}
@@ -392,24 +392,24 @@ export default function SendNotification() {
             {/* Right Column: Telegram Live Preview */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-2">
-                <Bot size={16} className="text-[#164FA8]" />
-                <h2 className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">Live Preview</h2>
+                <Bot size={16} className="text-[var(--accent-primary)]" />
+                <h2 className="text-[13px] font-bold text-[var(--text-primary)] tracking-wide uppercase">Live Preview</h2>
               </div>
 
-              <div className="bg-[var(--color-surface-low)] p-5 rounded-[20px] overflow-hidden shadow-ambient min-h-[300px] flex flex-col">
-                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-200">
-                  <div className="w-9 h-9 bg-[#EBF1FA] text-[#164FA8] flex items-center justify-center rounded-[12px]">
+              <div className="bg-[var(--bg-recessed)] p-5 rounded-[20px] overflow-hidden shadow-ambient min-h-[300px] flex flex-col">
+                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-[var(--bg-surface)]/40">
+                  <div className="w-9 h-9 bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center rounded-[12px]">
                     <Bot size={18} />
                   </div>
                   <div>
-                    <p className="text-[13px] font-bold text-gray-900">Krishna Emitra Bot</p>
-                    <p className="text-[10px] text-[#164FA8] font-semibold tracking-widest uppercase">Automated</p>
+                    <p className="text-[13px] font-bold text-[var(--text-primary)]">Krishna Emitra Bot</p>
+                    <p className="text-[10px] text-[var(--accent-primary)] font-semibold tracking-widest uppercase">Automated</p>
                   </div>
                 </div>
 
-                <div className="bg-white border border-gray-100 shadow-sm max-w-[90%] text-[13px] text-gray-800 leading-relaxed rounded-[20px] rounded-tl-none overflow-hidden self-start">
+                <div className="bg-[var(--bg-surface)] border border-[var(--bg-recessed)] shadow-sm max-w-[90%] text-[13px] text-[var(--text-primary)] leading-relaxed rounded-[20px] rounded-tl-none overflow-hidden self-start">
                   {imagePreview && (
-                    <div className="w-full max-h-56 bg-gray-50 flex items-center justify-center overflow-hidden border-b border-gray-100">
+                    <div className="w-full max-h-56 bg-[var(--bg-recessed)] flex items-center justify-center overflow-hidden border-b border-[var(--bg-recessed)]">
                       <img src={imagePreview} alt="Live preview attachment" className="w-full object-cover" />
                     </div>
                   )}
@@ -417,11 +417,11 @@ export default function SendNotification() {
                     {message.trim() ? (
                       message.split("\n").map((line, i) => <div key={i}>{line || <br />}</div>)
                     ) : imagePreview ? (
-                      <span className="text-gray-400 italic text-[12px]">Photo only message</span>
+                      <span className="text-[var(--text-muted)] italic text-[12px]">Photo only message</span>
                     ) : (
-                      <span className="text-gray-400 italic text-[12px]">Your message will appear here...</span>
+                      <span className="text-[var(--text-muted)] italic text-[12px]">Your message will appear here...</span>
                     )}
-                    <div className="text-[10px] text-gray-400 text-right mt-3 font-semibold">
+                    <div className="text-[10px] text-[var(--text-muted)] text-right mt-3 font-semibold">
                       {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </div>
                   </div>

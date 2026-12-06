@@ -97,8 +97,8 @@ function MessagesTab({ botSettings, onSave, toast }) {
         <div key={key} className="bg-[var(--color-surface-lowest)] rounded-xl overflow-hidden shadow-ambient border-none">
           <div className="px-6 py-5 bg-[var(--color-surface-low)] flex items-start justify-between gap-4">
             <div>
-              <p className="text-[14px] font-bold text-gray-900">{label}</p>
-              <p className="text-[12px] text-gray-500 mt-1 font-medium">{sub}</p>
+              <p className="text-[14px] font-bold text-[var(--text-primary)]">{label}</p>
+              <p className="text-[12px] text-[var(--text-muted)] mt-1 font-medium">{sub}</p>
             </div>
             <button
               onClick={() => save(key)}
@@ -118,7 +118,7 @@ function MessagesTab({ botSettings, onSave, toast }) {
               className="w-full border border-[var(--color-outline-variant)] px-5 py-4 text-[13px] text-[var(--color-on-surface)] bg-[var(--color-surface-lowest)] focus:outline-none shadow-sm resize-none transition-all leading-relaxed rounded-xl"
               placeholder="Message yahan likhein..."
             />
-            <p className="text-[11px] text-gray-400 font-medium mt-2">{(msgs[key] || "").length} chars</p>
+            <p className="text-[11px] text-[var(--text-muted)] font-medium mt-2">{(msgs[key] || "").length} chars</p>
           </div>
         </div>
       ))}
@@ -138,23 +138,23 @@ function AnnouncementModal({ ann, onSave, onClose, examOpts }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white shadow-xl rounded-[24px] overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-[#F8FAFC]">
+      <div className="w-full max-w-md bg-[var(--bg-surface)] shadow-xl rounded-[24px] overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--bg-recessed)] bg-[#F8FAFC]">
           <div>
-            <p className="text-[10px] text-[#164FA8] font-bold tracking-widest uppercase">{ann ? "Edit" : "Schedule"}</p>
-            <h2 className="text-[16px] font-bold text-gray-900 mt-1">Auto Announcement</h2>
+            <p className="text-[10px] text-[var(--accent-primary)] font-bold tracking-widest uppercase">{ann ? "Edit" : "Schedule"}</p>
+            <h2 className="text-[16px] font-bold text-[var(--text-primary)] mt-1">Auto Announcement</h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-900 transition-colors p-1 bg-white rounded-full border border-gray-200"><X size={16} /></button>
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1 bg-[var(--bg-surface)] rounded-full border border-[var(--bg-recessed)]"><X size={16} /></button>
         </div>
         <div className="px-6 py-5 space-y-4">
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Target Exam</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Target Exam</label>
             <div className="flex flex-wrap gap-2">
               {examOpts.map(e => (
                 <button
                   key={e}
                   onClick={() => set("exam", e)}
-                  className={`px-4 py-2 text-[13px] font-bold transition-all rounded-[12px] shadow-sm ${form.exam === e ? "text-white border-transparent" : "bg-white text-gray-500 border border-gray-200 hover:border-[#164FA8] hover:text-[#164FA8]"}`}
+                  className={`px-4 py-2 text-[13px] font-bold transition-all rounded-[12px] shadow-sm ${form.exam === e ? "text-white border-transparent" : "bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--bg-recessed)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"}`}
                   style={form.exam === e ? { backgroundColor: getExamColor(e), borderColor: getExamColor(e) } : {}}
                 >
                   {e}
@@ -163,23 +163,23 @@ function AnnouncementModal({ ann, onSave, onClose, examOpts }) {
             </div>
           </div>
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Message *</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Message *</label>
             <textarea
               rows={5} value={form.message} onChange={e => set("message", e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm resize-none transition-all rounded-[16px]"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm resize-none transition-all rounded-[16px]"
               placeholder="JEE exam 30 din baad hai! Tayaari karo..."
             />
           </div>
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Send At *</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Send At *</label>
             <input
               type="datetime-local" min={getMin()} value={form.runAt} onChange={e => set("runAt", e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 bg-white focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm transition-all rounded-[12px]"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] bg-[var(--bg-surface)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm transition-all rounded-[12px]"
             />
           </div>
         </div>
         <div className="px-6 pb-6 flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 border border-gray-200 bg-white text-[13px] font-semibold text-gray-600 hover:border-gray-300 hover:bg-gray-50 transition-all rounded-[12px]">Cancel</button>
+          <button onClick={onClose} className="flex-1 py-3 border border-[var(--bg-recessed)] bg-[var(--bg-surface)] text-[13px] font-semibold text-[var(--text-muted)] hover:border-[var(--bg-recessed)] hover:bg-[var(--bg-recessed)] transition-all rounded-[12px]">Cancel</button>
           <button
             onClick={() => valid && onSave(form)}
             disabled={!valid}
@@ -249,7 +249,7 @@ function AnnouncementsTab({ toast }) {
       {modal && <AnnouncementModal ann={modal === "add" ? null : modal} onSave={handleSave} onClose={() => setModal(null)} examOpts={examOpts} />}
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <p className="text-[12px] text-gray-500 font-medium">{anns.filter(a => !isPast(a.runAt)).length} upcoming · {anns.filter(a => isPast(a.runAt) || a.sent).length} done</p>
+        <p className="text-[12px] text-[var(--text-muted)] font-medium">{anns.filter(a => !isPast(a.runAt)).length} upcoming · {anns.filter(a => isPast(a.runAt) || a.sent).length} done</p>
         <button
           onClick={() => setModal("add")}
           className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-container)] text-white text-[13px] font-bold transition-all rounded-xl shadow-ambient hover:shadow-lg hover:-translate-y-0.5"
@@ -263,7 +263,7 @@ function AnnouncementsTab({ toast }) {
           <TableSkeleton />
         ) : anns.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="text-[13px] text-gray-500 font-medium">Koi scheduled announcement nahi hai.</p>
+            <p className="text-[13px] text-[var(--text-muted)] font-medium">Koi scheduled announcement nahi hai.</p>
           </div>
         ) : (
           [...anns].sort((a, b) => new Date(a.runAt) - new Date(b.runAt)).map(ann => {
@@ -280,11 +280,11 @@ function AnnouncementsTab({ toast }) {
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-[14px] font-bold text-gray-900 leading-relaxed max-w-3xl">{ann.message}</p>
-                  <div className="flex items-center gap-2 mt-2 text-[12px] text-gray-500 font-medium">
+                  <p className="text-[14px] font-bold text-[var(--text-primary)] leading-relaxed max-w-3xl">{ann.message}</p>
+                  <div className="flex items-center gap-2 mt-2 text-[12px] text-[var(--text-muted)] font-medium">
                     <Clock size={12} />
                     <span>{fmt(ann.runAt)}</span>
-                    {(past || ann.sent) && <span className="text-[10px] font-bold text-[#10B981] bg-emerald-50 px-2 py-0.5 ml-1 rounded-full uppercase tracking-widest">SENT</span>}
+                    {(past || ann.sent) && <span className="text-[10px] font-bold text-[#10B981] bg-[var(--accent-soft)] px-2 py-0.5 ml-1 rounded-full uppercase tracking-widest">SENT</span>}
                   </div>
                 </div>
 
@@ -293,14 +293,14 @@ function AnnouncementsTab({ toast }) {
                   {!(past || ann.sent) && (
                     <button
                       onClick={() => setModal(ann)}
-                      className="w-9 h-9 bg-transparent flex items-center justify-center text-gray-500 hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-bright)] transition-all rounded-md"
+                      className="w-9 h-9 bg-transparent flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-bright)] transition-all rounded-md"
                     >
                       <Pencil size={14} />
                     </button>
                   )}
                   <button
                     onClick={() => remove(ann.id)}
-                    className="w-9 h-9 bg-transparent flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-[#fef2f2] transition-all rounded-md"
+                    className="w-9 h-9 bg-transparent flex items-center justify-center text-[var(--text-muted)] hover:text-red-500 hover:bg-[#fef2f2] transition-all rounded-md"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -363,7 +363,7 @@ function ExamsTab({ toast }) {
   return (
     <div className="space-y-6 max-w-xl">
       <div className="bg-[var(--color-surface-lowest)] p-6 rounded-xl shadow-ambient border-none">
-        <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-3">Add New Exam</label>
+        <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-3">Add New Exam</label>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
@@ -371,7 +371,7 @@ function ExamsTab({ toast }) {
             onChange={e => setNewExam(e.target.value.toUpperCase())}
             onKeyDown={e => e.key === "Enter" && handleAdd()}
             placeholder="e.g. GATE"
-            className="flex-1 border border-[var(--color-outline-variant)] px-5 py-3 text-[13px] text-gray-900 bg-white focus:outline-none focus:ring-0 shadow-sm transition-all rounded-xl"
+            className="flex-1 border border-[var(--color-outline-variant)] px-5 py-3 text-[13px] text-[var(--text-primary)] bg-[var(--bg-surface)] focus:outline-none focus:ring-0 shadow-sm transition-all rounded-xl"
           />
           <button
             onClick={handleAdd}
@@ -387,7 +387,7 @@ function ExamsTab({ toast }) {
         {loading ? (
           <TableSkeleton />
         ) : exams.length === 0 ? (
-          <div className="py-12 text-center text-[13px] text-gray-500 font-medium">No exams found</div>
+          <div className="py-12 text-center text-[13px] text-[var(--text-muted)] font-medium">No exams found</div>
         ) : (
           exams.map(exam => {
             const color = getExamColor(exam.name)
@@ -401,7 +401,7 @@ function ExamsTab({ toast }) {
                 </span>
                 <button
                   onClick={() => handleDelete(exam.id, exam.name)}
-                  className="w-9 h-9 bg-transparent flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-[#fef2f2] transition-all rounded-md"
+                  className="w-9 h-9 bg-transparent flex items-center justify-center text-[var(--text-muted)] hover:text-red-500 hover:bg-[#fef2f2] transition-all rounded-md"
                   title="Delete"
                 >
                   <Trash2 size={14} />
@@ -462,7 +462,7 @@ function SettingsTab({ botSettings, onSaveAll, toast }) {
             className="w-full border border-[var(--color-outline-variant)] px-5 py-3.5 text-[13px] text-[var(--color-on-surface)] bg-transparent focus:outline-none focus:ring-0 shadow-sm transition-all rounded-xl"
             placeholder="e.g. Krishna Emitra Seva"
           />
-          <p className="text-[12px] text-gray-500 font-medium mt-2">Ye naam broadcasts ke header mein dikhega.</p>
+          <p className="text-[12px] text-[var(--text-muted)] font-medium mt-2">Ye naam broadcasts ke header mein dikhega.</p>
         </div>
       </div>
 
@@ -491,7 +491,7 @@ function SettingsTab({ botSettings, onSaveAll, toast }) {
                 }`}
               >
                 <p className="text-[14px] font-bold">{label}</p>
-                <p className={`text-[11px] font-medium mt-1 ${settings.language === val ? "text-[var(--color-on-surface)]" : "text-gray-400"}`}>{sub}</p>
+                <p className={`text-[11px] font-medium mt-1 ${settings.language === val ? "text-[var(--color-on-surface)]" : "text-[var(--text-muted)]"}`}>{sub}</p>
               </button>
             ))}
           </div>
@@ -517,10 +517,10 @@ function SettingsTab({ botSettings, onSaveAll, toast }) {
                 onChange={e => set("maxMsgDay", Number(e.target.value))}
                 className="w-20 border border-[var(--color-outline-variant)] px-3 py-2 text-[14px] font-bold text-[var(--color-on-surface)] bg-transparent text-center focus:outline-none focus:ring-0 shadow-sm transition-all rounded-xl"
               />
-              <span className="text-[13px] font-medium text-gray-600">messages per student per day</span>
+              <span className="text-[13px] font-medium text-[var(--text-muted)]">messages per student per day</span>
             </div>
           </div>
-          <p className="text-[12px] text-gray-500 font-medium mt-3 px-1">Isse zyada messages ek din mein nahi jayenge.</p>
+          <p className="text-[12px] text-[var(--text-muted)] font-medium mt-3 px-1">Isse zyada messages ek din mein nahi jayenge.</p>
         </div>
       </div>
 
@@ -592,9 +592,9 @@ export default function BotManager() {
       {/* Header */}
       <div className="flex items-end justify-between mb-8">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#164FA8] mb-2">Configuration</p>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight leading-tight">Bot Manager</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed">Bot ke messages, services, announcements aur settings manage karein.</p>
+          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--accent-primary)] mb-2">Configuration</p>
+          <h1 className="text-3xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">Bot Manager</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed">Bot ke messages, services, announcements aur settings manage karein.</p>
         </div>
       </div>
 

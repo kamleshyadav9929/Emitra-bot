@@ -18,19 +18,19 @@ function DeleteConfirmModal({ student, onClose, onConfirm, isDeleting }) {
     <div className="fixed inset-0 z-50 bg-[#071e27]/40 backdrop-blur-md flex items-center justify-center px-4">
       <div className="w-full max-w-sm bg-[var(--color-surface-lowest)] shadow-ambient rounded-[20px] overflow-hidden">
         <div className="px-6 py-6 text-center">
-          <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4 text-red-500">
+          <div className="w-12 h-12 rounded-full bg-[var(--danger-soft)] flex items-center justify-center mx-auto mb-4 text-red-500">
             <Trash2 size={24} />
           </div>
-          <h3 className="text-lg font-bold text-[#0A1A40]">Delete Student?</h3>
-          <p className="text-sm text-gray-500 mt-2">
+          <h3 className="text-lg font-bold text-[var(--text-primary)]">Delete Student?</h3>
+          <p className="text-sm text-[var(--text-muted)] mt-2">
             Are you sure you want to permanently delete <strong>{student.name}</strong>? This action cannot be undone.
           </p>
         </div>
         <div className="px-6 py-4 bg-[var(--color-surface-base)] flex gap-3">
-          <button onClick={onClose} disabled={isDeleting} className="flex-1 py-2 rounded-xl text-sm font-bold text-gray-600 bg-[var(--color-surface-low)] hover:bg-gray-100 border border-[var(--color-outline-variant)] transition-colors disabled:opacity-50">
+          <button onClick={onClose} disabled={isDeleting} className="flex-1 py-2 rounded-xl text-sm font-bold text-[var(--text-muted)] bg-[var(--color-surface-low)] hover:bg-[var(--bg-recessed)] border border-[var(--color-outline-variant)] transition-colors disabled:opacity-50">
             Cancel
           </button>
-          <button onClick={() => onConfirm(student.id)} disabled={isDeleting} className="flex-1 py-2 rounded-xl text-sm font-bold text-white bg-red-500 hover:bg-red-600 transition-colors shadow-sm shadow-red-500/20 disabled:opacity-50">
+          <button onClick={() => onConfirm(student.id)} disabled={isDeleting} className="flex-1 py-2 rounded-xl text-sm font-bold text-white bg-[var(--danger-soft)]0 hover:bg-red-600 transition-colors shadow-sm shadow-red-500/20 disabled:opacity-50">
             {isDeleting ? "Deleting..." : "Delete"}
           </button>
         </div>
@@ -46,8 +46,8 @@ function FilterDrawer({ isOpen, onClose, exams, activeFilter, setActiveFilter })
       <div className="absolute inset-0 bg-[#071e27]/40 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-80 max-w-full bg-[var(--color-surface-lowest)] h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
         <div className="flex items-center justify-between p-6 border-b border-[var(--color-outline-variant)]">
-          <h2 className="text-lg font-bold text-gray-900 tracking-tight font-display">Filter by Category</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 hover:bg-gray-100 rounded-full">
+          <h2 className="text-lg font-bold text-[var(--text-primary)] tracking-tight font-display">Filter by Category</h2>
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 hover:bg-[var(--bg-recessed)] rounded-full">
             <X size={18} />
           </button>
         </div>
@@ -61,7 +61,7 @@ function FilterDrawer({ isOpen, onClose, exams, activeFilter, setActiveFilter })
                 className={`w-full text-left px-4 py-3 rounded-xl text-[13px] font-semibold transition-all ${
                   isSelected
                     ? "bg-[var(--color-primary-fixed)] text-[var(--color-primary)] font-bold shadow-sm"
-                    : "text-gray-600 hover:bg-[var(--color-surface-low)]"
+                    : "text-[var(--text-muted)] hover:bg-[var(--color-surface-low)]"
                 }`}
               >
                 {exam}
@@ -207,10 +207,10 @@ export default function Students() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 mb-8">
         <div>
           <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">Krishna Emitra</p>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight leading-tight font-display">
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">
             Registered Students
           </h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed">
             Manage, search, and update categories for all registered Krishna Emitra bureau students.
           </p>
         </div>
@@ -223,7 +223,7 @@ export default function Students() {
               className={`p-2 rounded-lg transition-all ${
                 viewMode === "grid"
                   ? "bg-[var(--color-surface-base)] text-[var(--color-primary)] shadow-sm"
-                  : "text-gray-400 hover:text-gray-700"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
               title="Grid View"
             >
@@ -234,7 +234,7 @@ export default function Students() {
               className={`p-2 rounded-lg transition-all ${
                 viewMode === "list"
                   ? "bg-[var(--color-surface-base)] text-[var(--color-primary)] shadow-sm"
-                  : "text-gray-400 hover:text-gray-700"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
               title="List View"
             >
@@ -266,7 +266,7 @@ export default function Students() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsFilterDrawerOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-low)] border border-[var(--color-outline-variant)] text-[13px] font-bold text-gray-700 rounded-xl hover:bg-[var(--color-surface-lowest)] transition-all shadow-sm"
+            className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-low)] border border-[var(--color-outline-variant)] text-[13px] font-bold text-[var(--text-primary)] rounded-xl hover:bg-[var(--color-surface-lowest)] transition-all shadow-sm"
           >
             <Filter size={15} />
             Filter
@@ -281,18 +281,18 @@ export default function Students() {
 
         {/* Search Box */}
         <div className="relative">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             placeholder="Search students..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full sm:w-72 bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] text-[13px] text-[var(--color-on-surface)] placeholder:text-gray-400 pl-11 pr-8 py-2.5 rounded-xl focus:outline-none focus:border-[var(--color-primary)] transition-all shadow-sm"
+            className="w-full sm:w-72 bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] text-[13px] text-[var(--color-on-surface)] placeholder:text-[var(--text-muted)] pl-11 pr-8 py-2.5 rounded-xl focus:outline-none focus:border-[var(--color-primary)] transition-all shadow-sm"
           />
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
             >
               <X size={15} />
             </button>
@@ -301,8 +301,8 @@ export default function Students() {
       </div>
 
       <div className="flex justify-between items-center mb-4 px-1">
-        <p className="text-[13px] text-gray-500 font-medium">
-          Showing <span className="font-semibold text-gray-700">{filtered.length}</span> of <span className="font-semibold text-gray-700">{students.length}</span> Registered Students
+        <p className="text-[13px] text-[var(--text-muted)] font-medium">
+          Showing <span className="font-semibold text-[var(--text-primary)]">{filtered.length}</span> of <span className="font-semibold text-[var(--text-primary)]">{students.length}</span> Registered Students
         </p>
       </div>
 
@@ -321,7 +321,7 @@ export default function Students() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="py-24 text-center bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] rounded-xl">
-          <p className="text-[14px] text-gray-400 font-medium">
+          <p className="text-[14px] text-[var(--text-muted)] font-medium">
             {search ? `No students found matching "${search}"` : `No students registered under category "${activeFilter}"`}
           </p>
         </div>
@@ -344,7 +344,7 @@ export default function Students() {
                       <h3 className="text-[15px] font-bold text-[var(--color-on-surface)] tracking-tight leading-snug truncate max-w-[120px] sm:max-w-[140px]" title={student.name}>
                         {student.name}
                       </h3>
-                      <p className="text-[11px] text-gray-400 font-mono mt-0.5">ID: {student.telegram_id || "Web Registrant"}</p>
+                      <p className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">ID: {student.telegram_id || "Web Registrant"}</p>
                     </div>
                   </div>
                   
@@ -352,14 +352,14 @@ export default function Students() {
                 </div>
 
                 {/* Contact details */}
-                <div className="space-y-2.5 my-3 text-[13px] text-gray-600">
+                <div className="space-y-2.5 my-3 text-[13px] text-[var(--text-muted)]">
                   {student.phone_number ? (
                     <div className="flex items-center gap-2.5">
-                      <Phone size={13} className="text-gray-400 flex-shrink-0" />
-                      <span className="font-mono text-gray-700">{student.phone_number}</span>
+                      <Phone size={13} className="text-[var(--text-muted)] flex-shrink-0" />
+                      <span className="font-mono text-[var(--text-primary)]">{student.phone_number}</span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2.5 text-gray-400 italic">
+                    <div className="flex items-center gap-2.5 text-[var(--text-muted)] italic">
                       <Phone size={13} className="flex-shrink-0" />
                       <span>No phone shared</span>
                     </div>
@@ -372,7 +372,7 @@ export default function Students() {
                       </span>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2.5 text-gray-400 italic">
+                    <div className="flex items-center gap-2.5 text-[var(--text-muted)] italic">
                       <MessagesSquare size={13} className="flex-shrink-0" />
                       <span>No Telegram username</span>
                     </div>
@@ -382,7 +382,7 @@ export default function Students() {
 
               {/* Card Footer Actions */}
               <div className="flex items-center justify-between mt-4 pt-3.5 border-t border-[var(--color-outline-variant)]">
-                <span className="text-[11px] text-gray-400">
+                <span className="text-[11px] text-[var(--text-muted)]">
                   Joined {new Date(student.joined_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -398,7 +398,7 @@ export default function Students() {
                           })
                         }
                       }}
-                      className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-red-50 text-gray-400 hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
+                      className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-[var(--danger-soft)] text-[var(--text-muted)] hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
                       title="Block Student"
                     >
                       <X size={12} />
@@ -406,7 +406,7 @@ export default function Students() {
                   )}
                   <button
                     onClick={() => setStudentToDelete(student)}
-                    className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-red-50 text-gray-400 hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
+                    className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-[var(--danger-soft)] text-[var(--text-muted)] hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
                     title="Delete Student"
                   >
                     <Trash2 size={12} />
@@ -426,7 +426,7 @@ export default function Students() {
                   {["Student Name", "Category Preference", "Phone Contact", "Telegram Username", "Action / History"].map((h, idx) => (
                     <th
                       key={h}
-                      className={`py-4 px-6 text-[10px] font-bold text-gray-400 tracking-wider uppercase ${
+                      className={`py-4 px-6 text-[10px] font-bold text-[var(--text-muted)] tracking-wider uppercase ${
                         idx === 4 ? "text-right" : ""
                       }`}
                     >
@@ -445,7 +445,7 @@ export default function Students() {
                         </div>
                         <div>
                           <p className="text-[14px] font-bold text-[var(--color-on-surface)] tracking-tight leading-snug">{student.name}</p>
-                          <p className="text-[11px] text-gray-400 font-mono mt-0.5">ID: {student.telegram_id || "Web Registrant"}</p>
+                          <p className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">ID: {student.telegram_id || "Web Registrant"}</p>
                         </div>
                       </div>
                     </td>
@@ -457,11 +457,11 @@ export default function Students() {
                     <td className="py-4.5 px-6">
                       {student.phone_number ? (
                         <div className="flex items-center gap-2">
-                          <Phone size={13} className="text-gray-400 flex-shrink-0" />
-                          <span className="text-[13px] font-mono text-gray-600">{student.phone_number}</span>
+                          <Phone size={13} className="text-[var(--text-muted)] flex-shrink-0" />
+                          <span className="text-[13px] font-mono text-[var(--text-muted)]">{student.phone_number}</span>
                         </div>
                       ) : (
-                        <span className="text-[13px] text-gray-400 italic">No contact details</span>
+                        <span className="text-[13px] text-[var(--text-muted)] italic">No contact details</span>
                       )}
                     </td>
                     <td className="py-4.5 px-6">
@@ -473,12 +473,12 @@ export default function Students() {
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[13px] text-gray-400 italic">—</span>
+                        <span className="text-[13px] text-[var(--text-muted)] italic">—</span>
                       )}
                     </td>
                     <td className="py-4.5 px-6 pr-8">
                       <div className="flex items-center justify-end gap-4">
-                        <span className="text-[12px] text-gray-400">
+                        <span className="text-[12px] text-[var(--text-muted)]">
                           {new Date(student.joined_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                         </span>
                         <div className="flex items-center gap-1.5 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
@@ -491,7 +491,7 @@ export default function Students() {
                                   })
                                 }
                               }}
-                              className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-red-50 text-gray-400 hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
+                              className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-[var(--danger-soft)] text-[var(--text-muted)] hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
                               title="Block Student"
                             >
                               <X size={13} />
@@ -499,7 +499,7 @@ export default function Students() {
                           )}
                           <button
                             onClick={() => setStudentToDelete(student)}
-                            className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-red-50 text-gray-400 hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
+                            className="w-8 h-8 flex items-center justify-center bg-[var(--color-surface-low)] hover:bg-[var(--danger-soft)] text-[var(--text-muted)] hover:text-red-500 border border-[var(--color-outline-variant)] rounded-lg transition-colors"
                             title="Delete Student"
                           >
                             <Trash2 size={13} />
@@ -525,8 +525,8 @@ export default function Students() {
           >
             Previous
           </button>
-          <span className="text-[13px] text-gray-500 font-medium">
-            Page <span className="font-semibold text-gray-700">{page}</span> of <span className="font-semibold text-gray-700">{Math.ceil(total / limit)}</span> (Total: {total})
+          <span className="text-[13px] text-[var(--text-muted)] font-medium">
+            Page <span className="font-semibold text-[var(--text-primary)]">{page}</span> of <span className="font-semibold text-[var(--text-primary)]">{Math.ceil(total / limit)}</span> (Total: {total})
           </span>
           <button
             onClick={() => setPage(p => Math.min(Math.ceil(total / limit), p + 1))}
@@ -540,13 +540,13 @@ export default function Students() {
 
       {/* Redesigned Add Student Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4">
           <div className="bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] w-full max-w-md rounded-2xl shadow-ambient overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-6 border-b border-[var(--color-outline-variant)]">
-              <h2 className="text-lg font-bold text-gray-900 tracking-tight font-display">Add Student Profile</h2>
+              <h2 className="text-lg font-bold text-[var(--text-primary)] tracking-tight font-display">Add Student Profile</h2>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 hover:bg-gray-100 rounded-full"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 hover:bg-[var(--bg-recessed)] rounded-full"
               >
                 <X size={18} />
               </button>
@@ -554,30 +554,30 @@ export default function Students() {
             
             <form onSubmit={handleAddSubmit} className="p-6 space-y-5">
               {addError && (
-                <div className="px-4 py-3 bg-red-50 text-red-600 text-[13px] font-medium rounded-xl border border-red-100">
+                <div className="px-4 py-3 bg-[var(--danger-soft)] text-[var(--danger)] text-[13px] font-medium rounded-xl border border-[var(--danger)]/20">
                   {addError}
                 </div>
               )}
               {addSuccess && (
-                <div className="px-4 py-3 bg-emerald-50 text-emerald-600 text-[13px] font-medium rounded-xl border border-emerald-100">
+                <div className="px-4 py-3 bg-[var(--accent-soft)] text-[var(--accent-primary)] text-[13px] font-medium rounded-xl border border-[var(--accent-primary)]/20">
                   {addSuccess}
                 </div>
               )}
               
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold tracking-wider text-gray-400 uppercase pl-1">Student Full Name</label>
+                <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase pl-1">Student Full Name</label>
                 <input
                   type="text"
                   required
                   value={newStudent.name}
                   onChange={e => setNewStudent({ ...newStudent, name: e.target.value })}
-                  className="w-full bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] px-4 py-3 text-[13px] text-[var(--color-on-surface)] placeholder:text-gray-400 focus:outline-none focus:border-[var(--color-primary)] rounded-xl transition-all"
+                  className="w-full bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] px-4 py-3 text-[13px] text-[var(--color-on-surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--color-primary)] rounded-xl transition-all"
                   placeholder="e.g. Ramesh Kumar"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold tracking-wider text-gray-400 uppercase pl-1">Indian Mobile Number</label>
+                <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase pl-1">Indian Mobile Number</label>
                 <input
                   type="text"
                   required
@@ -585,13 +585,13 @@ export default function Students() {
                   title="10 digit Indian mobile number starting with 6-9"
                   value={newStudent.phone}
                   onChange={e => setNewStudent({ ...newStudent, phone: e.target.value })}
-                  className="w-full bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] px-4 py-3 text-[13px] text-[var(--color-on-surface)] placeholder:text-gray-400 focus:outline-none focus:border-[var(--color-primary)] rounded-xl transition-all font-mono"
+                  className="w-full bg-[var(--color-surface-lowest)] border border-[var(--color-outline-variant)] px-4 py-3 text-[13px] text-[var(--color-on-surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--color-primary)] rounded-xl transition-all font-mono"
                   placeholder="e.g. 9876543210"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold tracking-wider text-gray-400 uppercase pl-1">Target Exam Category</label>
+                <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase pl-1">Target Exam Category</label>
                 <div className="relative">
                   <select
                     value={newStudent.exam_preference}
@@ -603,7 +603,7 @@ export default function Students() {
                       <option key={e} value={e}>{e}</option>
                     ))}
                   </select>
-                  <ChevronDown size={14} className="absolute right-4.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                  <ChevronDown size={14} className="absolute right-4.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
                 </div>
               </div>
 
@@ -611,7 +611,7 @@ export default function Students() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 text-[13px] font-semibold text-gray-600 bg-[var(--color-surface-low)] hover:bg-gray-100 rounded-xl border border-[var(--color-outline-variant)] transition-all"
+                  className="px-4 py-2 text-[13px] font-semibold text-[var(--text-muted)] bg-[var(--color-surface-low)] hover:bg-[var(--bg-recessed)] rounded-xl border border-[var(--color-outline-variant)] transition-all"
                 >
                   Cancel
                 </button>

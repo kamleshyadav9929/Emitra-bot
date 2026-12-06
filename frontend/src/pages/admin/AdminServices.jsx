@@ -55,44 +55,44 @@ function ServiceModal({ service, onSave, onClose, loading }) {
             <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase">{service ? "Edit Service" : "Add Service"}</p>
             <h2 className="text-[16px] font-bold text-[var(--color-on-surface)] mt-1">{service?.name || "New Service"}</h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-[var(--color-on-surface)] transition-colors p-1 bg-transparent"><X size={16} /></button>
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--color-on-surface)] transition-colors p-1 bg-transparent"><X size={16} /></button>
         </div>
         <div className="px-6 py-5 space-y-4">
           {/* Category */}
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Category *</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Category *</label>
             <select
               value={form.category_key}
               onChange={e => handleCategoryChange(e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 bg-white focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm rounded-[12px] transition-all"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] bg-[var(--bg-surface)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm rounded-[12px] transition-all"
             >
               {CATEGORY_OPTIONS.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
             </select>
           </div>
           {/* Name */}
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Service Name *</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Service Name *</label>
             <input
               type="text" value={form.name} onChange={e => set("name", e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm rounded-[12px] transition-all"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm rounded-[12px] transition-all"
               placeholder="e.g. Aadhar Update"
             />
           </div>
           {/* Description */}
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Description</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Description</label>
             <input
               type="text" value={form.description} onChange={e => set("description", e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm rounded-[12px] transition-all"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm rounded-[12px] transition-all"
               placeholder="Short description (optional)"
             />
           </div>
           {/* Price */}
           <div>
-            <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-2">Price (optional)</label>
+            <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-2">Price (optional)</label>
             <input
               type="text" value={form.price} onChange={e => set("price", e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-[13px] text-gray-900 focus:outline-none focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] shadow-sm rounded-[12px] transition-all"
+              className="w-full border border-[var(--bg-recessed)] px-4 py-3 text-[13px] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] shadow-sm rounded-[12px] transition-all"
               placeholder="e.g. ₹50 or Free"
             />
           </div>
@@ -199,9 +199,9 @@ export default function AdminServices() {
 
       <div className="flex items-end justify-between mb-8">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#164FA8] mb-2">Management</p>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight leading-tight">Services</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed">Bot aur web portal ki sabhi services ko yahan se manage karein.</p>
+          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--accent-primary)] mb-2">Management</p>
+          <h1 className="text-3xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">Services</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed">Bot aur web portal ki sabhi services ko yahan se manage karein.</p>
         </div>
       </div>
 
@@ -209,7 +209,7 @@ export default function AdminServices() {
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-[12px] text-gray-500 font-medium">
+          <p className="text-[12px] text-[var(--text-muted)] font-medium">
             {services.length} Total Services · <span className="text-[#10B981] font-bold">{services.filter(s => s.enabled || s.show_in_web).length} Active</span>
           </p>
           <p className="text-[11px] font-bold tracking-wider text-[var(--color-primary)] mt-1 uppercase">✓ Realtime Sync Enabled</p>
@@ -242,22 +242,22 @@ export default function AdminServices() {
                       </button>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 flex-wrap">
-                          <p className={`text-[14px] font-bold ${s.enabled || s.show_in_web ? "text-[var(--color-on-surface)]" : "text-gray-400"}`}>{s.name}</p>
+                          <p className={`text-[14px] font-bold ${s.enabled || s.show_in_web ? "text-[var(--color-on-surface)]" : "text-[var(--text-muted)]"}`}>{s.name}</p>
                           {s.price && <span className="text-[11px] font-bold bg-[var(--color-primary-fixed)] text-[var(--color-primary)] px-2 py-0.5 rounded-full">{s.price}</span>}
                           <div className="flex items-center gap-1.5 ml-1">
-                             <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${s.enabled ? "bg-[#d1fae5] text-[#10B981]" : "bg-gray-100 text-gray-400"}`}>Bot: {s.enabled ? "ON" : "OFF"}</span>
-                             <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${s.show_in_web ? "bg-[#d1fae5] text-[#10B981]" : "bg-gray-100 text-gray-400"}`}>Web: {s.show_in_web ? "ON" : "OFF"}</span>
+                             <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${s.enabled ? "bg-[#d1fae5] text-[#10B981]" : "bg-[var(--bg-recessed)] text-[var(--text-muted)]"}`}>Bot: {s.enabled ? "ON" : "OFF"}</span>
+                             <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full ${s.show_in_web ? "bg-[#d1fae5] text-[#10B981]" : "bg-[var(--bg-recessed)] text-[var(--text-muted)]"}`}>Web: {s.show_in_web ? "ON" : "OFF"}</span>
                           </div>
                         </div>
-                        {s.description && <p className="text-[12px] text-gray-500 mt-1 font-medium leading-relaxed max-w-2xl">{s.description}</p>}
+                        {s.description && <p className="text-[12px] text-[var(--text-muted)] mt-1 font-medium leading-relaxed max-w-2xl">{s.description}</p>}
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto mt-2 sm:mt-0">
-                    <button onClick={() => setModal(s)} className="w-9 h-9 border bg-[var(--color-surface-lowest)] hover:bg-[var(--color-surface-low)] border-none shadow-ambient flex items-center justify-center text-gray-500 hover:text-[var(--color-primary)] transition-all rounded-md" title="Edit">
+                    <button onClick={() => setModal(s)} className="w-9 h-9 border bg-[var(--color-surface-lowest)] hover:bg-[var(--color-surface-low)] border-none shadow-ambient flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-primary)] transition-all rounded-md" title="Edit">
                       <Pencil size={14} />
                     </button>
-                    <button onClick={() => handleDelete(s.id)} className="w-9 h-9 border bg-[var(--color-surface-lowest)] hover:bg-[#fef2f2] border-none shadow-ambient flex items-center justify-center text-gray-500 hover:text-red-500 transition-all rounded-md" title="Delete">
+                    <button onClick={() => handleDelete(s.id)} className="w-9 h-9 border bg-[var(--color-surface-lowest)] hover:bg-[#fef2f2] border-none shadow-ambient flex items-center justify-center text-[var(--text-muted)] hover:text-red-500 transition-all rounded-md" title="Delete">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -266,8 +266,8 @@ export default function AdminServices() {
             </div>
           ))}
           {services.length === 0 && (
-            <div className="py-16 text-center border border-gray-100 bg-white rounded-[24px]">
-              <p className="text-[13px] text-gray-500 font-medium">Koi service nahi. "Add Service" se shuru karein.</p>
+            <div className="py-16 text-center border border-[var(--bg-recessed)] bg-[var(--bg-surface)] rounded-[24px]">
+              <p className="text-[13px] text-[var(--text-muted)] font-medium">Koi service nahi. "Add Service" se shuru karein.</p>
             </div>
           )}
         </div>

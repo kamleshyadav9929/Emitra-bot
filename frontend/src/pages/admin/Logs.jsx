@@ -47,11 +47,11 @@ export default function ActivityLogs() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
           <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">History</p>
-          <h1 className="text-3xl font-black text-[#0A1A40] tracking-tight leading-tight font-display">Activity Logs</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed font-medium">Audit log of all dispatched broadcasts and system events.</p>
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">Activity Logs</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed font-medium">Audit log of all dispatched broadcasts and system events.</p>
         </div>
         <div className="bg-[var(--color-surface-low)] py-4 px-7 rounded-[20px] text-center shadow-ambient">
-          <p className="text-4xl font-black text-[#0A1A40]">{totalDelivered}</p>
+          <p className="text-4xl font-black text-[var(--text-primary)]">{totalDelivered}</p>
           <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase mt-1">Total Delivered</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function ActivityLogs() {
             className={`flex items-center gap-2 px-5 py-2.5 text-[12px] font-bold transition-all rounded-[14px] ${
               activeFilter === f
                 ? "bg-[var(--color-primary)] text-white shadow-ambient"
-                : "bg-[var(--color-surface-lowest)] text-gray-500 hover:bg-[var(--color-surface-low)] hover:text-gray-900 shadow-ambient"
+                : "bg-[var(--color-surface-lowest)] text-[var(--text-muted)] hover:bg-[var(--color-surface-low)] hover:text-[var(--text-primary)] shadow-ambient"
             }`}
           >
             {FILTER_ICON[f]}
@@ -78,8 +78,8 @@ export default function ActivityLogs() {
         <TableSkeleton />
       ) : filteredLogs.length === 0 ? (
         <div className="bg-[var(--color-surface-lowest)] py-20 text-center rounded-[20px] shadow-ambient">
-          <Send size={24} className="mx-auto text-gray-300 mb-4" />
-          <p className="text-[13px] text-gray-500 font-medium">
+          <Send size={24} className="mx-auto text-[var(--text-muted)]/60 mb-4" />
+          <p className="text-[13px] text-[var(--text-muted)] font-medium">
             {activeFilter === "All" ? "No activity yet." : `No ${activeFilter.toLowerCase()} logged.`}
           </p>
         </div>
@@ -101,20 +101,20 @@ export default function ActivityLogs() {
               <div className="flex-1 min-w-0 space-y-3">
                 <div className="flex items-center gap-3 flex-wrap">
                   <ExamBadge exam={log.target_exam} />
-                  <div className="flex items-center gap-1.5 text-[12px] text-gray-500 font-medium">
+                  <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-muted)] font-medium">
                     <Clock size={12} />
                     <span title={formatTimestamp(log.sent_at)}>{formatRelativeTime(log.sent_at)}</span>
-                    <span className="text-gray-300 mx-1">·</span>
+                    <span className="text-[var(--text-muted)]/60 mx-1">·</span>
                     <span>{formatTimestamp(log.sent_at)}</span>
                   </div>
                 </div>
-                <p className="text-[13px] text-gray-800 whitespace-pre-wrap leading-relaxed bg-[var(--color-surface-base)] px-5 py-4 rounded-[14px] max-w-4xl shadow-ambient">
+                <p className="text-[13px] text-[var(--text-primary)] whitespace-pre-wrap leading-relaxed bg-[var(--color-surface-base)] px-5 py-4 rounded-[14px] max-w-4xl shadow-ambient">
                   {log.message_text}
                 </p>
               </div>
 
               {/* Delivered badge */}
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 text-[11px] font-bold flex-shrink-0 self-start rounded-full">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent-soft)] text-[var(--accent-primary)] text-[11px] font-bold flex-shrink-0 self-start rounded-full">
                 <CheckCircle2 size={14} className="text-emerald-500" />
                 {log.total_recipients} delivered
               </div>

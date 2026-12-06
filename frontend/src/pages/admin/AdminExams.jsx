@@ -62,7 +62,7 @@ function ExamModal({ exam, onSave, onClose, loading }) {
     <div className="fixed inset-0 z-50 bg-[#071e27]/40 backdrop-blur-md flex items-center justify-center px-4 overflow-y-auto">
       <div className="w-full max-w-lg bg-[var(--color-surface-lowest)] shadow-ambient rounded-3xl overflow-hidden my-8">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 bg-[var(--color-surface-low)] border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-5 bg-[var(--color-surface-low)] border-b border-[var(--bg-recessed)]">
           <div>
             <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase">
               {exam ? "Edit Examination" : "New Examination"}
@@ -71,7 +71,7 @@ function ExamModal({ exam, onSave, onClose, loading }) {
               {exam?.name || "Create Exam Profile"}
             </h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-900 transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
             <X size={16} />
           </button>
         </div>
@@ -80,98 +80,98 @@ function ExamModal({ exam, onSave, onClose, loading }) {
         <div className="px-6 py-5 space-y-4 max-h-[70vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-4">
             <div className="col-span-2">
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Exam Name *</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Exam Name *</label>
               <input
                 type="text" value={form.name} onChange={e => set("name", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] outline-none"
                 placeholder="e.g. JEE Main 2026"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Short Description</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Short Description</label>
               <textarea
                 value={form.description} onChange={e => set("description", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] outline-none h-16 resize-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] outline-none h-16 resize-none"
                 placeholder="Brief information about this exam..."
               />
             </div>
 
             <div className="col-span-2">
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Cycle Year</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Cycle Year</label>
               <input
                 type="number" value={form.cycle_year} onChange={e => set("cycle_year", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] focus:ring-1 focus:ring-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] outline-none"
                 placeholder="2024"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Category</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Category</label>
               <select
                 value={form.category_id} onChange={e => set("category_id", parseInt(e.target.value))}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 bg-white rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] bg-[var(--bg-surface)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
               >
                 {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Eligibility</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Eligibility</label>
               <input
                 type="text" value={form.eligibility} onChange={e => set("eligibility", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 placeholder="e.g. 12th Pass, Graduate"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Gen/OBC Fees</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Gen/OBC Fees</label>
               <input
                 type="text" value={form.fees_gen_obc} onChange={e => set("fees_gen_obc", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 placeholder="e.g. ₹1000"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">SC/ST/Female Fees</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">SC/ST/Female Fees</label>
               <input
                 type="text" value={form.fees_sc_st} onChange={e => set("fees_sc_st", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 placeholder="e.g. ₹500 or Free"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Registration Start Date</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Registration Start Date</label>
               <input
                 type="date" value={form.start_date} onChange={e => set("start_date", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Registration Deadline</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Registration Deadline</label>
               <input
                 type="date" value={form.end_date} onChange={e => set("end_date", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Exam Date</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Exam Date</label>
               <input
                 type="date" value={form.exam_date} onChange={e => set("exam_date", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-1.5">Official Website URL</label>
+              <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-1.5">Official Website URL</label>
               <input
                 type="url" value={form.official_url} onChange={e => set("official_url", e.target.value)}
-                className="w-full border border-gray-200 px-4 py-2.5 text-[13px] text-gray-900 rounded-xl focus:border-[#164FA8] outline-none"
+                className="w-full border border-[var(--bg-recessed)] px-4 py-2.5 text-[13px] text-[var(--text-primary)] rounded-xl focus:border-[var(--accent-primary)] outline-none"
                 placeholder="https://example.nta.nic.in"
               />
             </div>
@@ -179,12 +179,12 @@ function ExamModal({ exam, onSave, onClose, loading }) {
             <div className="col-span-2 flex items-center justify-between bg-[var(--color-surface-low)] p-4 rounded-xl mt-2">
               <div>
                 <p className="text-[13px] font-bold text-[var(--color-on-surface)]">Registration Enabled</p>
-                <p className="text-[10px] text-gray-500">Toggles whether students can click 'Fill Form' on portal</p>
+                <p className="text-[10px] text-[var(--text-muted)]">Toggles whether students can click 'Fill Form' on portal</p>
               </div>
               <button type="button" onClick={() => set("enabled", !form.enabled)} className="transition-all hover:scale-105 active:scale-95">
                 {form.enabled
                   ? <ToggleRight size={30} className="text-[#10B981]" />
-                  : <ToggleLeft size={30} className="text-gray-300" />}
+                  : <ToggleLeft size={30} className="text-[var(--text-muted)]/60" />}
               </button>
             </div>
           </div>
@@ -192,7 +192,7 @@ function ExamModal({ exam, onSave, onClose, loading }) {
 
         {/* Footer */}
         <div className="px-6 pb-6 pt-2 flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 bg-[var(--color-surface-bright)] text-[13px] font-semibold text-gray-600 hover:bg-gray-100 transition-all rounded-xl border border-gray-200">Cancel</button>
+          <button onClick={onClose} className="flex-1 py-3 bg-[var(--color-surface-bright)] text-[13px] font-semibold text-[var(--text-muted)] hover:bg-[var(--bg-recessed)] transition-all rounded-xl border border-[var(--bg-recessed)]">Cancel</button>
           <button
             onClick={() => valid && !loading && onSave(form)}
             disabled={!valid || loading}
@@ -329,12 +329,12 @@ export default function AdminExams() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
           <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">Configure Portal</p>
-          <h1 className="text-3xl font-black text-[#0A1A40] tracking-tight leading-tight font-display">Manage Exams</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed font-medium">Add dates, registration fees, eligibility and official URLs for student exam portal profiles.</p>
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">Manage Exams</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed font-medium">Add dates, registration fees, eligibility and official URLs for student exam portal profiles.</p>
         </div>
         <button
           onClick={() => setModal("add")}
-          className="flex items-center gap-2 px-5 py-3 bg-[#0A1A40] text-white hover:bg-[#164FA8] transition-all rounded-[14px] text-[13px] font-bold shadow-ambient"
+          className="flex items-center gap-2 px-5 py-3 bg-[var(--accent-primary)] text-[var(--accent-cta-text)] hover:opacity-90 transition-all rounded-[14px] text-[13px] font-bold shadow-ambient"
         >
           <Plus size={16} />
           Create Exam Profile
@@ -347,7 +347,7 @@ export default function AdminExams() {
           <TableSkeleton />
         ) : exams.length === 0 ? (
           <div className="py-20 text-center">
-            <p className="text-[13px] text-gray-500 font-medium">No exam profiles configured. Click 'Create Exam Profile' to add one.</p>
+            <p className="text-[13px] text-[var(--text-muted)] font-medium">No exam profiles configured. Click 'Create Exam Profile' to add one.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -361,35 +361,35 @@ export default function AdminExams() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[var(--bg-recessed)]">
                 {exams.map((exam) => {
                   const isClosed = exam.end_date ? new Date(exam.end_date) < new Date() : false
                   return (
                     <tr key={exam.id} className="hover:bg-[var(--color-surface-bright)] transition-colors">
                       <td className="py-5 px-6">
-                        <p className="text-[14px] font-bold text-[#0A1A40]">{exam.name}</p>
-                        <p className="text-[11px] text-gray-500 font-medium line-clamp-1 max-w-xs mt-0.5">{exam.description || "No description provided."}</p>
+                        <p className="text-[14px] font-bold text-[var(--text-primary)]">{exam.name}</p>
+                        <p className="text-[11px] text-[var(--text-muted)] font-medium line-clamp-1 max-w-xs mt-0.5">{exam.description || "No description provided."}</p>
                       </td>
                       <td className="py-5 px-6">
-                        <span className="text-[10px] font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        <span className="text-[10px] font-bold bg-[var(--info-soft)] text-[var(--info)] px-2.5 py-1 rounded-full uppercase tracking-wider">
                           {exam.category_label || "Unknown"}
                         </span>
                       </td>
                       <td className="py-5 px-6">
-                        <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
-                          <Calendar size={13} className="text-gray-400" />
+                        <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-primary)] font-medium">
+                          <Calendar size={13} className="text-[var(--text-muted)]" />
                           <span>{formatDate(exam.end_date)}</span>
                         </div>
                       </td>
                       <td className="py-5 px-6">
-                        <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
-                          <Calendar size={13} className="text-gray-400" />
+                        <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-primary)] font-medium">
+                          <Calendar size={13} className="text-[var(--text-muted)]" />
                           <span>{formatDate(exam.exam_date)}</span>
                         </div>
                       </td>
                       <td className="py-5 px-6">
                         <div className="text-[11.5px] leading-relaxed font-semibold">
-                          <span className="text-gray-500 block text-[9.5px] font-bold uppercase tracking-wider">Gen: {exam.fees_gen_obc || "₹0"}</span>
+                          <span className="text-[var(--text-muted)] block text-[9.5px] font-bold uppercase tracking-wider">Gen: {exam.fees_gen_obc || "₹0"}</span>
                           <span className="text-emerald-600 block text-[9.5px] font-bold uppercase tracking-wider">SC/ST: {exam.fees_sc_st || "Free"}</span>
                         </div>
                       </td>
@@ -401,9 +401,9 @@ export default function AdminExams() {
                           >
                             {exam.enabled === 1
                               ? <ToggleRight size={26} className="text-[#10B981]" />
-                              : <ToggleLeft size={26} className="text-gray-300" />}
+                              : <ToggleLeft size={26} className="text-[var(--text-muted)]/60" />}
                           </button>
-                          <span className={`text-[10px] font-bold uppercase tracking-wider ${exam.enabled === 1 ? "text-emerald-700" : "text-gray-400"}`}>
+                          <span className={`text-[10px] font-bold uppercase tracking-wider ${exam.enabled === 1 ? "text-emerald-700" : "text-[var(--text-muted)]"}`}>
                             {exam.enabled === 1 ? "Active" : "Disabled"}
                           </span>
                         </div>
@@ -413,7 +413,7 @@ export default function AdminExams() {
                           {exam.official_url && (
                             <a
                               href={exam.official_url} target="_blank" rel="noopener noreferrer"
-                              className="p-2 bg-gray-50 text-gray-500 hover:text-[#0071e3] transition-all rounded-[10px] border border-gray-200"
+                              className="p-2 bg-[var(--bg-recessed)] text-[var(--text-muted)] hover:text-[var(--info)] transition-all rounded-[10px] border border-[var(--bg-recessed)]"
                               title="Official Website"
                             >
                               <Globe size={13} />
@@ -421,14 +421,14 @@ export default function AdminExams() {
                           )}
                           <button
                             onClick={() => setModal(exam)}
-                            className="p-2 bg-gray-50 text-gray-600 hover:text-[#0071e3] hover:bg-blue-50 transition-all rounded-[10px] border border-gray-200"
+                            className="p-2 bg-[var(--bg-recessed)] text-[var(--text-muted)] hover:text-[var(--info)] hover:bg-[var(--info-soft)] transition-all rounded-[10px] border border-[var(--bg-recessed)]"
                             title="Edit Details"
                           >
                             <Pencil size={13} />
                           </button>
                           <button
                             onClick={() => handleDelete(exam.id, exam.name)}
-                            className="p-2 bg-gray-50 text-red-500 hover:bg-red-50 transition-all rounded-[10px] border border-gray-200"
+                            className="p-2 bg-[var(--bg-recessed)] text-red-500 hover:bg-[var(--danger-soft)] transition-all rounded-[10px] border border-[var(--bg-recessed)]"
                             title="Delete Profile"
                           >
                             <Trash2 size={13} />

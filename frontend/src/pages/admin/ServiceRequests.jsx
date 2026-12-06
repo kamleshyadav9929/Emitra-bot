@@ -33,27 +33,27 @@ function ReceiptModal({ req, onClose, onSent }) {
         <div className="flex items-center justify-between px-6 py-5 bg-[var(--color-surface-low)]">
           <div>
             <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase">Send Receipt</p>
-            <h2 className="text-[16px] font-bold text-[#0A1A40] mt-1 font-display">{req.student_name}</h2>
+            <h2 className="text-[16px] font-bold text-[var(--text-primary)] mt-1 font-display">{req.student_name}</h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-900 transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
             <X size={16} />
           </button>
         </div>
 
         {/* Meta */}
         <div className="px-6 py-4 bg-[var(--color-surface-base)] flex flex-wrap gap-4">
-          <div className="flex items-center gap-2 text-[12px] text-gray-500 font-medium">
+          <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)] font-medium">
             <ClipboardList size={13} />
             <span>{CATEGORY_EMOJI[req.category] || "📋"} {req.service_name}</span>
           </div>
           {req.student_phone && (
-            <div className="flex items-center gap-2 text-[12px] text-gray-500 font-medium">
+            <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)] font-medium">
               <Phone size={13} />
               <span className="font-mono">{req.student_phone}</span>
             </div>
           )}
           {req.student_username && (
-            <div className="flex items-center gap-2 text-[12px] text-gray-500 font-medium">
+            <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)] font-medium">
               <MessageSquare size={13} />
               <span className="font-mono">{req.student_username}</span>
             </div>
@@ -62,23 +62,23 @@ function ReceiptModal({ req, onClose, onSent }) {
 
         {/* Textarea */}
         <div className="px-6 py-5">
-          <label className="text-[10px] text-gray-500 font-bold tracking-widest uppercase block mb-3">
+          <label className="text-[10px] text-[var(--text-muted)] font-bold tracking-widest uppercase block mb-3">
             Receipt Message
           </label>
           <textarea
             value={message}
             onChange={e => setMessage(e.target.value)}
             rows={5}
-            className="w-full bg-[var(--color-surface-base)] border-none px-4 py-3 text-[13px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/10 resize-none shadow-ambient transition-all rounded-[14px]"
+            className="w-full bg-[var(--color-surface-base)] border-none px-4 py-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/10 resize-none shadow-ambient transition-all rounded-[14px]"
           />
-          <p className="text-[10px] text-gray-400 mt-2 font-medium">{message.length} chars</p>
+          <p className="text-[10px] text-[var(--text-muted)] mt-2 font-medium">{message.length} chars</p>
 
-          {error && <p className="text-[12px] text-red-600 font-medium mt-2 bg-red-50 p-2 rounded-lg">{error}</p>}
+          {error && <p className="text-[12px] text-red-600 font-medium mt-2 bg-[var(--danger-soft)] p-2 rounded-lg">{error}</p>}
 
           <div className="flex gap-3 mt-5">
             <button
               onClick={onClose}
-              className="flex-1 py-3 bg-[var(--color-surface-low)] text-[13px] font-bold text-gray-600 hover:bg-[var(--color-surface-base)] transition-all rounded-[12px]"
+              className="flex-1 py-3 bg-[var(--color-surface-low)] text-[13px] font-bold text-[var(--text-muted)] hover:bg-[var(--color-surface-base)] transition-all rounded-[12px]"
             >
               Cancel
             </button>
@@ -128,10 +128,10 @@ function DocumentsModal({ telegramId, studentName, onClose }) {
             </div>
             <div>
               <p className="text-[10px] text-[var(--color-primary)] font-bold tracking-widest uppercase">Documents</p>
-              <h2 className="text-[14px] font-bold text-[#0A1A40] font-display">{studentName}</h2>
+              <h2 className="text-[14px] font-bold text-[var(--text-primary)] font-display">{studentName}</h2>
             </div>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-900 transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
+          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1.5 bg-[var(--color-surface-base)] rounded-full">
             <X size={16} />
           </button>
         </div>
@@ -143,7 +143,7 @@ function DocumentsModal({ telegramId, studentName, onClose }) {
             </div>
           ) : docs.length === 0 ? (
             <div className="text-center py-10">
-              <p className="text-[13px] text-gray-500 font-medium">No documents uploaded yet.</p>
+              <p className="text-[13px] text-[var(--text-muted)] font-medium">No documents uploaded yet.</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -154,8 +154,8 @@ function DocumentsModal({ telegramId, studentName, onClose }) {
                       {doc.file_type === "photo" ? <ImageIcon size={18} /> : <FileText size={18} />}
                     </div>
                     <div>
-                      <p className="text-[13px] font-bold text-gray-900 truncate max-w-[160px]">{doc.file_name}</p>
-                      <p className="text-[11px] text-gray-500 font-medium">{new Date(doc.uploaded_at).toLocaleDateString()}</p>
+                      <p className="text-[13px] font-bold text-[var(--text-primary)] truncate max-w-[160px]">{doc.file_name}</p>
+                      <p className="text-[11px] text-[var(--text-muted)] font-medium">{new Date(doc.uploaded_at).toLocaleDateString()}</p>
                     </div>
                   </div>
                   <button
@@ -300,12 +300,12 @@ export default function ServiceRequests() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
         <div>
           <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-[var(--color-primary)] mb-2">Krishna Emitra</p>
-          <h1 className="text-3xl font-black text-[#0A1A40] tracking-tight leading-tight font-display">Service Requests</h1>
-          <p className="text-[14px] text-gray-500 mt-2 max-w-2xl leading-relaxed font-medium">Manage pending seva requests and issue receipts.</p>
+          <h1 className="text-3xl font-black text-[var(--text-primary)] tracking-tight leading-tight font-display">Service Requests</h1>
+          <p className="text-[14px] text-[var(--text-muted)] mt-2 max-w-2xl leading-relaxed font-medium">Manage pending seva requests and issue receipts.</p>
         </div>
         <button
           onClick={fetchRequests}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-lowest)] text-[13px] font-bold text-gray-700 hover:text-[var(--color-primary)] transition-all rounded-[14px] shadow-ambient hover:shadow-lg"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-surface-lowest)] text-[13px] font-bold text-[var(--text-primary)] hover:text-[var(--color-primary)] transition-all rounded-[14px] shadow-ambient hover:shadow-lg"
         >
           <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -316,15 +316,15 @@ export default function ServiceRequests() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         <div className="bg-[var(--color-primary-fixed)] rounded-[20px] p-6 shadow-ambient">
           <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--color-primary)] mb-2">Total Received</p>
-          <p className="text-4xl font-black text-[#0A1A40] mt-2">{stats.total}</p>
+          <p className="text-4xl font-black text-[var(--text-primary)] mt-2">{stats.total}</p>
         </div>
         <div className="bg-[var(--color-surface-low)] rounded-[20px] p-6 shadow-ambient">
-          <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-gray-500 mb-2">Pending</p>
-          <p className="text-4xl font-black text-gray-900 mt-2">{stats.pending}</p>
+          <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--text-muted)] mb-2">Pending</p>
+          <p className="text-4xl font-black text-[var(--text-primary)] mt-2">{stats.pending}</p>
         </div>
         <div className="bg-[var(--color-surface-lowest)] rounded-[20px] p-6 shadow-ambient">
           <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-emerald-600 mb-2">Completed</p>
-          <p className="text-4xl font-black text-gray-800 mt-2">{completed}</p>
+          <p className="text-4xl font-black text-[var(--text-primary)] mt-2">{completed}</p>
         </div>
       </div>
 
@@ -339,7 +339,7 @@ export default function ServiceRequests() {
             key={tab.key}
             onClick={() => setFilter(tab.key)}
             className={`px-5 py-2 text-[12px] font-bold transition-all rounded-[14px] shadow-ambient ${
-              filter === tab.key ? "bg-[var(--color-primary)] text-white" : "bg-[var(--color-surface-lowest)] text-gray-500 hover:bg-[var(--color-surface-low)] hover:text-gray-900"
+              filter === tab.key ? "bg-[var(--color-primary)] text-white" : "bg-[var(--color-surface-lowest)] text-[var(--text-muted)] hover:bg-[var(--color-surface-low)] hover:text-[var(--text-primary)]"
             }`}
           >
             {tab.label}
@@ -358,7 +358,7 @@ export default function ServiceRequests() {
           </div>
         ) : requests.length === 0 ? (
           <div className="py-20 text-center">
-            <p className="text-[13px] text-gray-500 font-medium">
+            <p className="text-[13px] text-[var(--text-muted)] font-medium">
               {filter === "pending" ? "Koi pending request nahi hai 🎉" : "Koi request nahi mili."}
             </p>
           </div>
@@ -375,25 +375,25 @@ export default function ServiceRequests() {
                 >
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <p className="text-[14px] font-bold text-[#0A1A40]">{req.student_name}</p>
-                      {req.student_phone && <p className="text-[11px] text-gray-500 font-medium">{req.student_phone}</p>}
+                      <p className="text-[14px] font-bold text-[var(--text-primary)]">{req.student_name}</p>
+                      {req.student_phone && <p className="text-[11px] text-[var(--text-muted)] font-medium">{req.student_phone}</p>}
                     </div>
                     <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full ${
-                      req.status === "pending" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"
+                      req.status === "pending" ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]" : "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                     }`}>
                       {req.status === "pending" ? <Clock size={10} /> : <CheckCircle size={10} />}
                       {req.status === "pending" ? "Pending" : "Completed"}
                     </span>
                   </div>
                   <div className="mb-3">
-                    <p className="text-[12px] font-medium text-gray-800">{CATEGORY_EMOJI[req.category] || "📋"} {req.service_name}</p>
-                    <p className="text-[11px] text-gray-400">{formatTime(req.requested_at)}</p>
+                    <p className="text-[12px] font-medium text-[var(--text-primary)]">{CATEGORY_EMOJI[req.category] || "📋"} {req.service_name}</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">{formatTime(req.requested_at)}</p>
                   </div>
                   <div className="flex gap-2 justify-end">
                     <button
                         title="Contact on WhatsApp"
                         onClick={() => handleContactWhatsApp(req)}
-                        className="p-2 border border-emerald-100 bg-emerald-50 text-emerald-600 rounded-[10px]"
+                        className="p-2 border border-[var(--accent-primary)]/20 bg-[var(--accent-soft)] text-[var(--accent-primary)] rounded-[10px]"
                     >
                         <Phone size={14} />
                     </button>
@@ -403,7 +403,7 @@ export default function ServiceRequests() {
                           <button
                             title="Send Telegram Receipt"
                             onClick={() => setSelectedReq(req)}
-                            className="p-2 border border-blue-100 bg-blue-50 text-blue-600 rounded-[10px]"
+                            className="p-2 border border-[var(--info)]/20 bg-[var(--info-soft)] text-[var(--info)] rounded-[10px]"
                           >
                             <Send size={14} />
                           </button>
@@ -443,31 +443,31 @@ export default function ServiceRequests() {
                       } ${idx % 2 === 0 ? "bg-[var(--color-surface-lowest)]" : "bg-[var(--color-surface-low)]"}`}
                     >
                       <td className="py-5 px-6">
-                        <p className="text-[14px] font-bold text-[#0A1A40]">{req.student_name}</p>
-                        {req.student_phone && <p className="text-[12px] text-gray-500 font-medium">{req.student_phone}</p>}
+                        <p className="text-[14px] font-bold text-[var(--text-primary)]">{req.student_name}</p>
+                        {req.student_phone && <p className="text-[12px] text-[var(--text-muted)] font-medium">{req.student_phone}</p>}
                       </td>
                       <td className="py-5 px-6">
-                        <p className="text-[13px] font-medium text-gray-800">{CATEGORY_EMOJI[req.category] || "📋"} {req.service_name}</p>
+                        <p className="text-[13px] font-medium text-[var(--text-primary)]">{CATEGORY_EMOJI[req.category] || "📋"} {req.service_name}</p>
                       </td>
                       <td className="py-5 px-6">
                         <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full ${
                           req.status === "pending"
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-emerald-50 text-emerald-700"
+                            ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]"
+                            : "bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                         }`}>
                           {req.status === "pending" ? <Clock size={12} /> : <CheckCircle size={12} />}
                           {req.status === "pending" ? "Pending" : "Completed"}
                         </span>
                       </td>
                       <td className="py-5 px-6">
-                        <span className="text-[12px] text-gray-500 font-medium">{formatTime(req.requested_at)}</span>
+                        <span className="text-[12px] text-[var(--text-muted)] font-medium">{formatTime(req.requested_at)}</span>
                       </td>
                       <td className="py-5 px-6">
                         <div className="flex items-center gap-3 justify-end">
                           <button
                             title="Contact on WhatsApp"
                             onClick={() => handleContactWhatsApp(req)}
-                            className="w-9 h-9 bg-emerald-50 text-emerald-600 flex items-center justify-center hover:bg-emerald-100 transition-all rounded-[12px] shadow-ambient"
+                            className="w-9 h-9 bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center hover:opacity-85 transition-all rounded-[12px] shadow-ambient"
                           >
                             <Phone size={13} />
                           </button>
@@ -477,7 +477,7 @@ export default function ServiceRequests() {
                                 <button
                                   title="Send Telegram Receipt"
                                   onClick={() => setSelectedReq(req)}
-                                  className="w-9 h-9 bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-100 transition-all rounded-[12px] shadow-ambient"
+                                  className="w-9 h-9 bg-[var(--info-soft)] text-[var(--info)] flex items-center justify-center hover:opacity-85 transition-all rounded-[12px] shadow-ambient"
                                 >
                                   <Send size={13} />
                                 </button>
@@ -491,7 +491,7 @@ export default function ServiceRequests() {
                               </button>
                             </>
                           ) : (
-                            <span className="text-[12px] text-gray-400 italic px-2 font-medium">Done</span>
+                            <span className="text-[12px] text-[var(--text-muted)] italic px-2 font-medium">Done</span>
                           )}
                         </div>
                       </td>
@@ -511,8 +511,8 @@ export default function ServiceRequests() {
                 >
                   Previous
                 </button>
-                <span className="text-[13px] text-gray-500 font-medium">
-                  Page <span className="font-semibold text-gray-700">{page}</span> of <span className="font-semibold text-gray-700">{Math.ceil(total / limit)}</span> (Total: {total})
+                <span className="text-[13px] text-[var(--text-muted)] font-medium">
+                  Page <span className="font-semibold text-[var(--text-primary)]">{page}</span> of <span className="font-semibold text-[var(--text-primary)]">{Math.ceil(total / limit)}</span> (Total: {total})
                 </span>
                 <button
                   onClick={() => setPage(p => Math.min(Math.ceil(total / limit), p + 1))}

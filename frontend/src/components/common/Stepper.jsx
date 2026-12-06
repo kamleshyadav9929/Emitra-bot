@@ -187,9 +187,9 @@ function StepIndicator({ step, currentStep, onClickStep, disableStepIndicators }
     >
       <motion.div
         variants={{
-          inactive: { scale: 1, backgroundColor: '#ffffff', color: '#64748b', border: '1px solid #e2e8f0' },
-          active:   { scale: 1, backgroundColor: '#164FA8', color: '#ffffff', border: '1px solid #164FA8' },
-          complete: { scale: 1, backgroundColor: '#10B981', color: '#ffffff', border: '1px solid #10B981' }
+          inactive: { scale: 1, backgroundColor: 'var(--bg-surface)', color: 'var(--text-muted)', border: '1px solid var(--bg-recessed)' },
+          active:   { scale: 1, backgroundColor: 'var(--accent-primary)', color: 'var(--accent-cta-text)', border: '1px solid var(--accent-primary)' },
+          complete: { scale: 1, backgroundColor: 'var(--accent-secondary)', color: 'var(--accent-cta-text)', border: '1px solid var(--accent-secondary)' }
         }}
         transition={{ duration: 0.25 }}
         className="step-indicator-inner"
