@@ -270,13 +270,13 @@ export default function Landing() {
     return (
         <div ref={pageRef} className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-clip relative pb-12">
             {/* ── NAVIGATION 17: CONDENSING PILL NAVBAR WITH SCROLL-SPY ── */}
-            <div className={`sticky z-40 w-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            <div className={`fixed left-0 right-0 z-40 w-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isCondensed ? "top-3 px-4 sm:px-6" : "top-0 px-0"
             }`}>
-                <header className={`mx-auto bg-[var(--bg-surface)]/92 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                <header className={`mx-auto bg-transparent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isCondensed
-                        ? "max-w-5xl rounded-full shadow-[var(--shadow-dock)] px-4 sm:px-5 h-[62px]"
-                        : "w-full rounded-none shadow-[var(--shadow-card)] px-4 sm:px-6 lg:px-8 h-[72px]"
+                        ? "max-w-5xl rounded-full backdrop-blur-md border border-[var(--text-primary)]/12 shadow-[var(--shadow-dock)] px-4 sm:px-5 h-[62px]"
+                        : "w-full rounded-none shadow-none px-4 sm:px-6 lg:px-8 h-[72px]"
                 }`}>
                     <div className="h-full w-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
                         {/* Leftmost: Logo & Name */}
@@ -416,7 +416,7 @@ export default function Landing() {
             </div>
 
             {/* ── HERO SECTION ── */}
-            <section id="hero-section" className="relative md:min-h-[calc(100dvh-72px)] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-16 md:py-12 text-center overflow-hidden">
+            <section id="hero-section" className="relative md:min-h-[100dvh] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 pt-24 pb-14 md:pt-20 md:pb-12 text-center overflow-hidden">
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <GradientASCII
                         colors={isDark ? ['#064E3B', '#15803D', '#34D399', '#A7F3D0'] : ['#15803D', '#22C55E', '#DCFCE7', '#86EFAC']}
