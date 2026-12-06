@@ -416,7 +416,7 @@ export default function Landing() {
             </div>
 
             {/* ── HERO SECTION ── */}
-            <section id="hero-section" className="relative md:min-h-[100dvh] w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 pt-24 pb-14 md:pt-20 md:pb-12 text-center overflow-hidden">
+            <section id="hero-section" className="relative w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 pt-24 pb-6 md:pt-32 md:pb-8 text-center overflow-hidden">
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <GradientASCII
                         colors={isDark ? ['#064E3B', '#15803D', '#34D399', '#A7F3D0'] : ['#15803D', '#22C55E', '#DCFCE7', '#86EFAC']}
