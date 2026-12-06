@@ -522,7 +522,7 @@ export default function Landing() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
-                        tint={isDark ? "#34D399" : "#ffffff"}
+                        tint="#ffffff"
                         metalness={1}
                         roughness={0.3}
                         blurStrength={6}
@@ -562,7 +562,7 @@ export default function Landing() {
 
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
-                        tint={isDark ? "#38BDF8" : "#ffffff"}
+                        tint="#ffffff"
                         metalness={1}
                         roughness={0.3}
                         blurStrength={6}
@@ -602,7 +602,7 @@ export default function Landing() {
 
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
-                        tint={isDark ? "#FBBF24" : "#ffffff"}
+                        tint="#ffffff"
                         metalness={1}
                         roughness={0.3}
                         blurStrength={6}
