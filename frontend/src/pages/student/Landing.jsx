@@ -1,5 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
 import { useNavigate } from "react-router-dom"
 import { ServiceCardSkeleton, AnnouncementSkeleton } from "../../components/common/Skeleton"
 import LoginModal from "../../components/student/LoginModal"
@@ -21,6 +24,8 @@ import Grainient from "../../components/common/Grainient"
 import ReflectiveCard from "../../components/common/ReflectiveCard"
 import PixelBlast from "../../components/common/PixelBlast"
 import { DairyCard, SquigglyArrow, OrganicBadge, ThemeToggle } from "../../components/common/OrganicUI"
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const formatTelegramMessage = (text) => {
     if (!text) return "";
@@ -161,6 +166,130 @@ export default function Landing() {
     }, [])
 
     const pageRef = useRef(null)
+
+    useGSAP(() => {
+        const mm = gsap.matchMedia()
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            gsap.from(".gsap-hero-item", {
+                y: 22,
+                opacity: 0,
+                duration: 0.72,
+                stagger: 0.1,
+                ease: "power3.out",
+                clearProps: "transform",
+            })
+
+            gsap.from(".gsap-onboarding-head", {
+                y: 20,
+                opacity: 0,
+                duration: 0.65,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: "#onboarding-section",
+                    start: "top 84%",
+                    once: true,
+                },
+            })
+
+            gsap.from(".gsap-onboarding-card", {
+                y: 26,
+                scale: 0.97,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.12,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: "#onboarding-section",
+                    start: "top 80%",
+                    once: true,
+                },
+            })
+
+            gsap.from(".gsap-services-head", {
+                y: 20,
+                opacity: 0,
+                duration: 0.65,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: "#services-section",
+                    start: "top 86%",
+                    once: true,
+                },
+            })
+
+            gsap.from(".gsap-updates-col", {
+                y: 24,
+                opacity: 0,
+                duration: 0.65,
+                stagger: 0.12,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: "#updates-section",
+                    start: "top 84%",
+                    once: true,
+                },
+            })
+
+            gsap.from(".gsap-faq-item", {
+                y: 18,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.07,
+                ease: "power2.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: "#faq-section",
+                    start: "top 85%",
+                    once: true,
+                },
+            })
+
+            gsap.from(".gsap-footer", {
+                y: 20,
+                opacity: 0,
+                duration: 0.6,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: ".gsap-footer",
+                    start: "top 92%",
+                    once: true,
+                },
+            })
+        })
+        return () => mm.revert()
+    }, { scope: pageRef })
+
+    useGSAP(() => {
+        if (loading) return
+        const mm = gsap.matchMedia()
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            ScrollTrigger.batch(".gsap-service-card", {
+                start: "top 92%",
+                once: true,
+                onEnter: (batch) =>
+                    gsap.fromTo(
+                        batch,
+                        { y: 18, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.5,
+                            stagger: 0.04,
+                            ease: "power2.out",
+                            clearProps: "transform",
+                            overwrite: true,
+                        }
+                    ),
+            })
+            ScrollTrigger.refresh()
+        })
+        return () => mm.revert()
+    }, { scope: pageRef, dependencies: [loading] })
 
     const scrollToSection = (id) => {
         const element = document.getElementById(id)
@@ -439,20 +568,20 @@ export default function Landing() {
                         glyphOpacity={isDark ? 0.75 : 0.45}
                     />
                 </div>
-                <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center space-y-6 animate-organic-in">
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
+                <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center space-y-6">
+                    <h1 className="gsap-hero-item text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-[1.1] text-[var(--text-primary)]">
                         {lang === "EN"
                             ? "Skip the kiosk queue. File every exam & govt form online."
                             : "कियोस्क की कतार छोड़ें। हर परीक्षा और सरकारी फॉर्म ऑनलाइन भरें।"}
                     </h1>
 
-                    <p className="font-editorial text-xl sm:text-2xl text-[var(--text-muted)] max-w-2xl mx-auto">
+                    <p className="gsap-hero-item font-editorial text-xl sm:text-2xl text-[var(--text-muted)] max-w-2xl mx-auto">
                         {lang === "EN"
                             ? "Real-time exam deadlines, verified form filing, and instant Telegram + WhatsApp status alerts — built for students."
                             : "रीयल-टाइम परीक्षा तिथियां, सत्यापित फॉर्म फाइलिंग और तुरंत टेलीग्राम व व्हाट्सएप अलर्ट।"}
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <div className="gsap-hero-item flex flex-wrap items-center justify-center gap-4 pt-2">
                         {isLoggedIn ? (
                             <button onClick={() => navigate("/dashboard")} className="organic-btn-primary text-base px-7">
                                 <span>{lang === "EN" ? "Go to Student Panel" : "स्टूडेंट पैनल खोलें"}</span>
@@ -523,7 +652,7 @@ export default function Landing() {
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-canvas)] to-transparent" />
                 </div>
                 <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
-                    <div className="space-y-2 mb-6">
+                    <div className="gsap-onboarding-head space-y-2 mb-6">
                     <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
                         {lang === "EN" ? "Simple 3-step start" : "आसान 3-चरण शुरुआत"}
                     </span>
@@ -533,6 +662,7 @@ export default function Landing() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="gsap-onboarding-card">
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
@@ -572,7 +702,9 @@ export default function Landing() {
                             </div>
                         </div>
                     </ReflectiveCard>
+                    </div>
 
+                    <div className="gsap-onboarding-card">
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
@@ -612,7 +744,9 @@ export default function Landing() {
                             </div>
                         </div>
                     </ReflectiveCard>
+                    </div>
 
+                    <div className="gsap-onboarding-card">
                     <ReflectiveCard
                         theme={isDark ? "dark" : "light"}
                         tint="#ffffff"
@@ -650,6 +784,7 @@ export default function Landing() {
                             </div>
                         </div>
                     </ReflectiveCard>
+                    </div>
                 </div>
                 </div>
             </section>
@@ -676,7 +811,7 @@ export default function Landing() {
                     />
                 </div>
                 <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="gsap-services-head flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
                             {lang === "EN" ? "Transparent pricing" : "पारदर्शी शुल्क"}
@@ -814,7 +949,7 @@ export default function Landing() {
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                         {list.map((svc, idx) => (
-                                            <DairyCard key={svc.id || idx} className="flex flex-col justify-between gap-5">
+                                            <DairyCard key={svc.id || idx} className="gsap-service-card flex flex-col justify-between gap-5">
                                                 <div className="space-y-2.5">
                                                     <div className="flex items-start justify-between gap-3">
                                                         <h4 className="text-base font-extrabold font-display leading-snug">
@@ -852,7 +987,7 @@ export default function Landing() {
             {/* ── LIVE ANNOUNCEMENTS & DEADLINES ── */}
             <section id="updates-section" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                    <div className="flex flex-col space-y-5">
+                    <div className="gsap-updates-col flex flex-col space-y-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <span className="font-hand text-2xl text-[var(--accent-primary)] font-bold">
@@ -933,7 +1068,7 @@ export default function Landing() {
                         </div>
                     </div>
 
-                    <div className="flex flex-col">
+                    <div className="gsap-updates-col flex flex-col">
                         <DairyCard className="flex-1 flex flex-col justify-between gap-5">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-extrabold font-display flex items-center gap-2">
@@ -989,7 +1124,7 @@ export default function Landing() {
                     {faqs.map((item, idx) => {
                         const open = expandedFaq === idx
                         return (
-                            <DairyCard key={idx} className="p-0 overflow-hidden">
+                            <DairyCard key={idx} className="gsap-faq-item p-0 overflow-hidden">
                                 <button
                                     onClick={() => setExpandedFaq(open ? null : idx)}
                                     className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 bg-transparent border-0 cursor-pointer"
@@ -1012,7 +1147,7 @@ export default function Landing() {
             </section>
 
             {/* ── FOOTER ── */}
-            <footer className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-6">
+            <footer className="gsap-footer max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-6">
                 <DairyCard className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="space-y-2">
                         <div className="flex items-center gap-3">
