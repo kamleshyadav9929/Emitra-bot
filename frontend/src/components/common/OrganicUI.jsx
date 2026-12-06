@@ -46,8 +46,9 @@ export function StackedHeroCard({ children, className = "", withWave = false, ..
  * Hand-drawn squiggly arrow with optional Caveat annotation
  */
 export function SquigglyArrow({ label, className = "", direction = "right" }) {
+    const hasDisplayClass = /\b(hidden|block|inline-block|flex|inline-flex|grid|inline-grid)\b/.test(className);
     return (
-        <div className={`inline-flex items-center gap-2 select-none ${className}`}>
+        <div className={`${hasDisplayClass ? "" : "inline-flex "}items-center gap-2 select-none ${className}`}>
             {label && (
                 <span className="font-hand text-xl md:text-2xl font-bold text-[var(--accent-primary)] -rotate-2">
                     {label}
